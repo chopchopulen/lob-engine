@@ -32,3 +32,11 @@ analytics/trades/
 # macOS metadata
 .DS_Store
 results/signal_decay.png
+
+# AI assistant config
+CLAUDE.md
+.claude/
+
+# Python bytecode
+__pycache__/
+*.pyc
