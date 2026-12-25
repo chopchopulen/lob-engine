@@ -121,3 +121,13 @@ with `join`: 10 configurations per ticker-day, all reported.
 - In-flight messages: each side can have several requests outstanding; each arrives L after it was
   sent, in order. If the order is completely filled first, later requests for it are rejected. A risk check at
   arrival rejects any order that could breach the inventory limit.
+
+## 8. Follow-up studies (added after Phase 3 results, before these were run)
+
+- **Real makers as a benchmark.** Every displayed trade has a real passive side. Give all of them
+  (09:35-15:55) the same spread and markout measures as the simulated maker, share-weighted.
+  Also split real orders that joined the best price by shares ahead at entry, same buckets.
+- **Order size.** Base configuration with sizes 1, 10, 100, 500 and inventory limit 5 x size. At 1 share
+  the no-impact assumption is nearly exact, so this tests how much the base result depends on it.
+- **Imbalance signal.** Mean mid change over the next 1 s and 10 s by bid share of touch size, in five equal-width
+  buckets, sampled each second. Asks whether the 0.3 filter threshold sits on a real signal.
