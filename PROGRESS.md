@@ -10,6 +10,7 @@
 | 5 Dashboard | Done: dashboard/index.html |
 | 6 Verify, explain, report | Done: EXPLAIN.md, INTERVIEW_QA.md, REPORT.md, docs/FINAL_NUMBERS.md section (d) |
 | Extra ideas 11 and 12 | Done: results/extras.json |
+| Extra idea 15, sanitizer hang | Diagnosed: AUDIT.md 9 |
 
 ## Rebuild everything
 
@@ -24,4 +25,4 @@ for s in integrity analyze_ofi analyze_mm analyze_exec analyze_extras analyze_cl
 .venv/bin/python scripts/build_docs.py                    # STATUS, AUDIT, EXPLAIN, INTERVIEW_QA, REPORT, README, FINAL_NUMBERS
 ```
 
-Not done, on purpose: quoting inside the spread, the AddressSanitizer hang.
+Not done, on purpose: quoting inside the spread (idea 13).

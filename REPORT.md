@@ -109,4 +109,4 @@ All are in `DECISIONS.md`. The ones that matter most:
 2. Confirm the 2019 Nasdaq fee schedule by hand. SEC pages refused automated access.
 3. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
 4. Find out why some trades skip the queue.
-5. The AddressSanitizer hang from the July audit was not investigated.
+5. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).

@@ -41,5 +41,5 @@ Each entry: what I chose, why, and what the alternative was.
 14. **`trade_imbalance` was logged, not fixed.** A fix changes the archived features and golden fixtures, and no result uses it.
 15. **`puppeteer-core` in `node_modules`** drives the installed Chrome for screenshots. The dashboard does not need it.
 16. **Documents are generated from templates,** and a test fails if they are out of date. That is how "never type a number by hand" is enforced.
-17. **Stopped after ideas 11 and 12.** Quoting inside the spread would lean on the weakest assumption, no impact, so its
+17. **Stopped after ideas 11, 12 and 15.** Quoting inside the spread would lean on the weakest assumption, no impact, so its
     result would be hard to defend.

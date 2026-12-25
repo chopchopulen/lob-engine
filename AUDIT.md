@@ -57,4 +57,14 @@ regressions, against 0.5579 pooled). Both are right for what they measure.
 
 ## 8. Still open from before
 
-The AddressSanitizer hang and the order-number collision gap in `OrderBook` were not worked on. The collision case never occurs in this data (0 duplicates).
+The order-number collision gap in `OrderBook` was not worked on. The case never occurs in this data (0 duplicates).
+
+## 9. The AddressSanitizer hang is not caused by this code
+
+An empty `int main(){return 0;}` built with `-fsanitize=address` hangs in the same way on this machine (Apple clang 17.0.0, macOS 26.6.2). So the
+July hang came from the toolchain. UndefinedBehaviorSanitizer works when used alone: the engine tests, the simulator tests
+(with three real ticker-days) and one full engine run on AMZN finish without a report. As a partial replacement for AddressSanitizer, the engine and hand-built simulator
+tests also pass under macOS's guard allocator (`libgmalloc`), which does stop a deliberately broken control program. That covers heap overruns
+and use after free, not stack errors. A Linux machine is needed for a real AddressSanitizer run.
+
+The apparent 16-versus-17 test count is also explained: `lob_test` has 16 tests, and one prints a line for each of two tickers.
