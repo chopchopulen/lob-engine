@@ -59,3 +59,10 @@ add_executable(vpin_extract
     src/book/order_book.cpp
 )
 target_include_directories(vpin_extract PRIVATE include)
+
+# ── Per-ticker ITCH slicer (offline data preparation) ─────────────────────────
+add_executable(itch_slice tools/itch_slice.cpp)
+
+# ── Market-making replay (offline research, not on any benchmarked path) ──────
+add_executable(book_check tools/book_check.cpp src/book/order_book.cpp)
+target_include_directories(book_check PRIVATE include)
