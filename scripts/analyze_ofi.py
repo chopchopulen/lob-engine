@@ -29,8 +29,7 @@ def ols(x, y):
     return b, y.mean() - b * x.mean(), r2
 
 
-def main():
-    days = available_days("_bins.csv")
+def compute(days):
     out = {"definition": "Cont-Kukanov-Stoikov OFI; dependent variable is mid change in ticks ($0.01); regular session",
            "days": [iso(d) for d in days], "horizons_s": H, "tickers": {}, "scatter_sample": {}}
     for t in TICKERS:
@@ -57,6 +56,11 @@ def main():
         k = slice(1, None, 4)  # every 4th bin, last day only, for plotting
         out["scatter_sample"][t] = {"day": iso(days[-1]), "horizon_s": 10, "every": 4,
                                     "ofi": o[k].tolist(), "dmid": np.round(m[k], 2).tolist()}
+    return out
+
+
+def main():
+    out = compute(available_days("_bins.csv"))
     write("ofi.json", out)
     for t in TICKERS:
         print(t, *[f"{h}s R2 {out['tickers'][t][h]['r2']['mean']:.3f} oos {out['tickers'][t][h]['pred_r2_oos']['mean']:+.4f}" for h in H])

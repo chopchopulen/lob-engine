@@ -29,8 +29,7 @@ def ac_schedule(parent, lam, sigma2, k):
     return split(x[:-1] - x[1:], parent), kap
 
 
-def main():
-    days = available_days("_bins.csv")
+def compute(days):
     bins = {(d, t): pd.read_csv(SIM / f"{d}_{t}_bins.csv") for d in days for t in TICKERS}
     parent = {t: max(100, int(round(0.05 * np.mean([bins[(d, t)].disp_vol.sum() for d in days]) / 39 / 100)) * 100) for t in TICKERS}
     keys = [(d, t) for t in TICKERS for d in days]
@@ -75,6 +74,12 @@ def main():
                                  "passive_share": mean_se([x["passive_share"] for x in v]),
                                  "minus_twap": mean_se([x["bps"] - y for x, y in zip(v, tw)]), "by_day": v} for n, v in rows.items()}
         out["calibration"][t] = {iso(d): params[(d, t)] for d in days}
+    return out
+
+
+def main():
+    out = compute(available_days("_bins.csv"))
+    parent = out["parent_shares"]
     write("execution.json", out)
     for t in TICKERS:
         print(t, parent[t], {n: f"{v['bps']['mean']:.2f}±{v['bps']['se'] or 0:.2f}" for n, v in out["tickers"][t].items()})

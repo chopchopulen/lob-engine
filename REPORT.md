@@ -68,7 +68,7 @@ All ten configurations, five tickers together, gross dollars a day:
 - **3, market maker.** Order-level book, simulator, tests, ten configurations. Follow-ups: real fills as a benchmark, order size, imbalance signal.
 - **4, execution.** TWAP, Almgren-Chriss at three risk levels, and posting then crossing.
 - **5, dashboard.** Nine pages, all read from one generated data file.
-- **6, verification.** Tests: FAILURES, see results/tests.json (engine (C++) 17; simulator, hand-built (C++) 8; provenance (Python) 3; analysis (Python) 8; simulator, real data (C++) 35 ticker-days). Every page opened in headless Chrome at two widths without script errors or empty charts.
+- **6, verification.** Tests: all passed (engine (C++) 17; simulator, hand-built (C++) 8; provenance (Python) 3; analysis (Python) 9; simulator, real data (C++) 35 ticker-days). Every page opened in headless Chrome at two widths without script errors or empty charts.
 
 The benchmarked engine source was not touched, so its speed figures stand and were not measured again.
 

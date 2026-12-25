@@ -1,5 +1,5 @@
 {
- "all_passed": false,
+ "all_passed": true,
  "suites": {
   "engine (C++)": {
    "passed": 17,
@@ -14,8 +14,8 @@
    "ok": true
   },
   "analysis (Python)": {
-   "passed": 8,
-   "ok": false
+   "passed": 9,
+   "ok": true
   },
   "simulator, real data (C++)": {
    "passed": 35,

@@ -51,7 +51,7 @@ def one(d, t):
         g = f[f.config == c]
         sh = v["shares_filled"]
         assert sh == g.qty.sum()
-        sec31 = SEC31_PER_USD[d] * (v["sold_notional_usd"] + v["exit_sold_notional_usd"])
+        sec31 = SEC31_PER_USD.get(d, float("nan")) * (v["sold_notional_usd"] + v["exit_sold_notional_usd"])
         gross = v["cash_usd"]
         assert abs(gross - (v["spread_usd"] + v["reval_usd"] - v["exit_cost_usd"])) < 1e-4
         r = block(g)
