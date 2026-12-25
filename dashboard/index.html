@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="index"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html" class=active aria-current=page>Overview</a>
+<a href="replay.html">Book replay</a>
+<a href="heatmap.html">Liquidity heatmap</a>
+<a href="queue.html">Queue position</a>
+<a href="mm.html">Market making</a>
+<a href="ofi.html">Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html">Execution</a>
+<a href="checks.html">Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Queue-aware market making on Nasdaq order data</h1>
+<p class="lede">This engine reads Nasdaq's raw ITCH 5.0 feed and rebuilds the limit order book one message at a time.
+It keeps the arrival order of every resting order, so it knows how many shares stand in front of any new one.
+A hypothetical market maker is then replayed against that book to measure what it earns from the spread and what it loses to better-informed traders.</p>
+<div class="metrics" id="heads"></div>
+<h2>What the data says</h2>
+<ul class="keys" id="keys"></ul>
+<h2>Engine speed</h2>
+<p class="muted">Copied by code from docs/FINAL_NUMBERS.md; not re-measured in this study. Mean and median only: tail latencies are not measurable on this machine.</p>
+<div class="scroll" id="engine"></div>
+<p class="note" id="scope"></p>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

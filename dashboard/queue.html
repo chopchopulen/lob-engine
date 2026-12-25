@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Queue position | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="queue"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html">Overview</a>
+<a href="replay.html">Book replay</a>
+<a href="heatmap.html">Liquidity heatmap</a>
+<a href="queue.html" class=active aria-current=page>Queue position</a>
+<a href="mm.html">Market making</a>
+<a href="ofi.html">Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html">Execution</a>
+<a href="checks.html">Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Queue position</h1>
+<p>Nasdaq fills the best price first, and at one price the oldest order first. A new order therefore waits behind everything already displayed there. It moves up when orders ahead trade or cancel.</p>
+<h2>One simulated order, from entry to exit</h2>
+<div class="controls"><label>Ticker<select id="tk"></select></label><label>Outcome<select id="oc"><option value="filled">Filled</option><option value="cancelled">Cancelled, price moved</option></select></label></div>
+<p id="story"></p>
+<div class="chart"><div class="plot" id="trace"></div></div>
+<h2>Does a better place in the queue help?</h2>
+<p class="muted">Base configuration. Points are the mean over trading days; bars are ± 1 standard error.</p>
+<div class="grid2"><div class="chart"><div class="plot" id="fr"></div></div><div class="chart"><div class="plot" id="wait"></div></div></div>
+<div class="chart"><div class="plot" id="mk"></div></div>
+<p class="note">Orders are bucketed by shares ahead at entry. Median wait covers only orders that were filled, so it understates how long a typical order would need. The last chart follows the ticker chosen at the top; bars there come from few fills in the two deepest buckets.</p>
+<details><summary>Table</summary><div class="scroll" id="tab"></div></details>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

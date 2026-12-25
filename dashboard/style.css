@@ -214,3 +214,29 @@ th { color: var(--muted); font-weight: 500; }
   .sidebar { position: relative; height: auto; }
   .metrics { grid-template-columns: 1fr 1fr; }
 }
+
+/* additions for lob-engine */
+.chart { min-height: 0; padding: 0.4rem; }
+.chart > .plot { width: 100%; }
+.main { max-width: 1240px; min-width: 0; }
+.grid2 > *, .chart, .plot { min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.metric .sub { color: var(--muted); font-size: 0.8rem; margin-top: 0.3rem; }
+.metric .value { font-size: 1.3rem; }
+.scroll { overflow-x: auto; margin: 0.5rem 0 1.25rem; }
+button {
+  background: #1c2430; color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.4rem 0.9rem; font: inherit; cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+details { margin: 0 0 1.5rem; }
+summary { color: var(--muted); cursor: pointer; font-size: 0.9rem; }
+.tag { color: var(--warn); font-size: 0.8rem; }
+td.num, th.num { text-align: right; font-family: var(--mono); font-size: 0.86rem; }
+.ok { color: var(--good); } .no { color: var(--bad); }
+h2 + p.muted { margin-top: 0; }
+.keys { padding-left: 1.1rem; } .keys li { margin-bottom: 0.5rem; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } .main { padding: 1.25rem 1rem; } }
+@media (max-width: 860px) { .nav { flex-direction: row; flex-wrap: wrap; } }
+td:first-child { min-width: 7rem; }
+#days td, #tab td { white-space: nowrap; }

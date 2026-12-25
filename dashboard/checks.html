@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checks | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="checks"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html">Overview</a>
+<a href="replay.html">Book replay</a>
+<a href="heatmap.html">Liquidity heatmap</a>
+<a href="queue.html">Queue position</a>
+<a href="mm.html">Market making</a>
+<a href="ofi.html">Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html">Execution</a>
+<a href="checks.html" class=active aria-current=page>Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Checks</h1>
+<h2>Tests</h2><div class="scroll" id="tests"></div>
+<h2>Data integrity, all ticker-days</h2><div class="scroll" id="tot"></div>
+<h2>Does the queue model match the real exchange?</h2>
+<p>Every displayed trade names the order that was hit. If the reconstructed queue is right, that order should be the oldest one at its price.</p>
+<div class="chart"><div class="plot" id="front"></div></div>
+<h2>Raw files</h2><div class="scroll" id="files"></div>
+<h2>Status of older numbers</h2><p class="muted">Read by code from docs/FINAL_NUMBERS.md.</p><div class="scroll" id="status"></div>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

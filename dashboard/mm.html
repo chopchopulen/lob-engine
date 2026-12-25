@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market making | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="mm"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html">Overview</a>
+<a href="replay.html">Book replay</a>
+<a href="heatmap.html">Liquidity heatmap</a>
+<a href="queue.html">Queue position</a>
+<a href="mm.html" class=active aria-current=page>Market making</a>
+<a href="ofi.html">Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html">Execution</a>
+<a href="checks.html">Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Market making</h1>
+<p>The simulated trader joins the best bid and best ask with 100 shares, stays within ±500 shares, follows the best price with a delay, and closes its position at 15:55. All settings were fixed in PLAN.md before any result existed.</p>
+<div class="controls"><label>Ticker<select id="tk"></select></label></div>
+<h2>Spread earned against value lost after the fill</h2>
+<p class="muted">Value kept per share if marked to the mid some time after each fill. The drop from the first point is adverse selection. Mean over days ± 1 SE.</p>
+<div class="chart"><div class="plot" id="mark"></div></div>
+<h2>Where the money goes</h2>
+<div class="grid2"><div class="chart"><div class="plot" id="attr"></div></div><div class="chart"><div class="plot" id="net"></div></div></div>
+<p class="note" id="feenote"></p>
+<h2>Every configuration that was run</h2>
+<p class="muted">Gross P&amp;L per share. "Imbalance filter" stops quoting a side when it holds under 30% of the shares at the best prices. "Fill on touch" and "level-data guess" are deliberately naive fill models.</p>
+<div class="chart"><div class="plot" id="cfg"></div></div>
+<div class="grid2"><div class="chart"><div class="plot" id="kinds"></div></div><div class="chart"><div class="plot" id="tod"></div></div></div>
+<h2>Do real market makers lose too?</h2>
+<p>Every displayed trade has a real trader on the passive side. The same measures applied to all of them give a benchmark for the simulation.</p>
+<div class="grid2"><div class="chart"><div class="plot" id="realcap"></div></div><div class="chart"><div class="plot" id="real10"></div></div></div>
+<p id="realsay"></p>
+<h2>Does the result depend on my order size?</h2>
+<p class="muted">A one-share order hardly disturbs the market, so the no-impact assumption is close to exact there.</p>
+<div class="grid2"><div class="chart"><div class="plot" id="size"></div></div><div class="chart"><div class="plot" id="sig"></div></div></div>
+<h2>One day at a time</h2>
+<div class="controls"><label>Day<select id="day"></select></label></div>
+<div class="grid2"><div class="chart"><div class="plot" id="inv"></div></div><div class="chart"><div class="plot" id="pnl"></div></div></div>
+<div class="scroll" id="days"></div>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

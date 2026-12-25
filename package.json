@@ -1,0 +1,1 @@
+{"name":"lob-engine-dashboard-checks","private":true,"description":"Only used by scripts/screenshot.py","dependencies":{"puppeteer-core":"^26.3.0"}}
