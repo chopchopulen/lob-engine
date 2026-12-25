@@ -100,6 +100,15 @@ price with 100 shares, limit ±500, 100 µs delay, 09:35-15:55. "Value after 10 
 | Posting then crossing costs less than TWAP by AAPL 0.43 ± 0.09; AMZN 1.26 ± 0.33; ETSY 1.51 ± 0.31; NFLX 1.34 ± 0.20; WDAY 2.14 ± 0.58 bps | `results/execution.json` | Before fees; simulated |
 | Trade classification error, same 1,712 buckets: Lee-Ready 0.031, constant 50% 0.118, BVC 0.198 | `results/trade_classification.json` | Replaces the comparison in section (a) |
 
+### Replication on 14 new days (fixed in advance, PLAN.md 9)
+
+| Number | Source | Caveat |
+|---|---|---|
+| 6 of 6 predictions held | `results/replication.json` | Days: 2019-10-18, 2021-07-13, 2021-08-13, 2025-12-08, 2025-12-09, 2025-12-10, 2025-12-11, 2025-12-12, 2025-12-16, 2025-12-17, 2025-12-18, 2026-05-15, 2026-05-18, 2026-06-12 |
+| Gross P&L, five tickers: −$13,411 ± $1,415 a day | `results/replication.json` | Before fees; eight days are from one month |
+| Gross P&L in bps of price, one value per month: AAPL −0.17 ± 0.03; AMZN −0.31 ± 0.08; ETSY −1.87 ± 0.47; NFLX −0.57 ± 0.14; WDAY −0.60 ± 0.32 | `results/replication.json` | 6 months |
+| Book: 0 disagreements in 118,004,330 messages; 99.2% of 3,986,763 trades hit the front of the queue | `results/replication.json` | |
+
 ### Not claimable
 
 - "BVC beats Lee-Ready". Wrong comparison; retired (AUDIT.md 1).
@@ -107,6 +116,7 @@ price with 100 shares, limit ±500, 100 µs delay, 09:35-15:55. "Value after 10 
 - That the imbalance filter improves quality. It cuts the loss in dollars mostly by trading less.
 - A Sharpe ratio, a return on capital, or a t-statistic over fills.
 - That this strategy would lose or make these amounts live.
+- That WDAY's loss is confirmed on the new days: counted by month it is not distinguishable from zero.
 
 ### Open
 

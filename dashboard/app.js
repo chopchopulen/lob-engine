@@ -59,6 +59,8 @@ const P = {
     li.push(`<b>A naive backtest trades far too much.</b> Assuming a fill whenever the price is touched gives ${f(touch.shares.mean / pf.shares.mean, 1)} times the volume of the queue-aware replay.`);
     li.push(`<b>Order flow explains the present, not the future.</b> In AAPL it accounts for ${pct(r2("AAPL").r2.mean, 0)} of 10-second mid moves in the same window, and ${pct(r2("AAPL").pred_r2_oos.mean, 2)} of the next one out of sample.`);
     li.push(`<b>An earlier claim was wrong.</b> Bulk volume classification does not beat Lee-Ready: on equal terms its error is ${f(tc.bvc.pooled_mae, 3)} against ${f(tc.lee_ready.pooled_mae, 3)}.`);
+    const rp = D.replication, held = Object.values(rp.predictions).filter(p => p.held).length;
+    li.push(`<b>The results hold on new data.</b> ${held} of ${Object.keys(rp.predictions).length} predictions fixed in advance came true on ${rp.days.new.length} further days (<a href="replication.html">New days</a>).`);
     $("keys").innerHTML = li.map(x => `<li>${x}</li>`).join("");
     const e = D.citable;
     table("engine", ["Measure", "Value"], [["Mean time per book operation", e.latency_mean_ns + " ns"], ["Median time per book operation", e.latency_p50_ns + " ns"],
@@ -225,6 +227,27 @@ const P = {
     table("tab", ["Ticker (shares)", ...S.map(s => s[1] + " (bps)"), "Post − TWAP", "Filled passively"], TK.map(t => [`${t} (${f(E.parent_shares[t], 0)})`, ...S.map(s => pm(E.tickers[t][s[0]].bps)), pm(E.tickers[t].passive.minus_twap), pm(E.tickers[t].passive.passive_share, 0, 100) + "%"]));
   },
 
+  replication() {
+    const R = D.replication, S = R.summary, G = [["original", `Original ${R.days.original.length} days`, C.blue], ["new", `New ${R.days.new.length} days`, C.orange], ["2025-26", `Of which 2025-26 (${R.days["2025-26"].length})`, C.aqua]];
+    const n = R.days.new.length, neg = t => S.new[t].gross_bps_base;
+    table("pred", ["Prediction", "Needed", "Found", "Held"], Object.values(R.predictions).map(p => [p.text, p.needed, p.count, p.held ? '<span class="ok">✓ yes</span>' : '<span class="no">✗ no</span>']));
+    const bars = (m, k = 1, e = 1) => G.map(([g, name, c]) => ({ type: "bar", name, x: TK, y: TK.map(t => S[g][t][m].mean * k), error_y: err(TK.map(t => S[g][t][m]), k), marker: { color: c } }));
+    plot("gross", bars("gross_bps_base"), { title: "Gross P&L of the base configuration (basis points of price, ± SE over days)", y: { t: "basis points" } });
+    const clear = TK.filter(t => { const m = neg(t).by_month; return m.mean + 2.57 * m.se < 0; });
+    $("say").textContent = `Mean gross P&L is negative in ${TK.filter(t => neg(t).mean < 0).length} of 5 tickers on the new days. With the calendar month as the unit (${neg("AAPL").by_month.n_months} months), the 95% interval excludes zero in ${clear.length}: ${clear.join(", ")}.`;
+    const ds = R.days.all;
+    plot("days", TK.map(t => ({ x: ds, y: ds.map(d => R.by_day[t][d].gross_bps_base), name: t, mode: "markers", marker: { color: TC[t], symbol: SYM[t], size: 9 } })),
+      { title: "The same, every day", y: { t: "basis points" }, x: { type: "category", tickangle: -60 }, h: 440 });
+    plot("real", bars("real_mk_10s_bps").slice(0, 2), { title: "Real passive fills: value after 10 s (bps)", y: { t: "basis points" } });
+    plot("r2", bars("r2_10s").slice(0, 2), { title: "Order flow R², same 10 s window", y: { t: "R²", rangemode: "tozero" } });
+    table("tab", ["Ticker (bps)", "Original", "New", "New, by month", "2025-26", "2025-26, by month", "All"], TK.map(t => [t, pm(S.original[t].gross_bps_base), pm(neg(t)), pm(neg(t).by_month), pm(S["2025-26"][t].gross_bps_base), pm(S["2025-26"][t].gross_bps_base.by_month), pm(S.all[t].gross_bps_base)]));
+    $("monthnote").textContent = "Several new days fall in one month, so they are not fully independent. The columns by month average each month first and are the safer ones.";
+    const N = [["base", "Join, 100 µs (base)"], ["zero", "Join, 0 delay"], ["1ms", "Join, 1 ms"], ["zero_minus_1ms", "0 delay minus 1 ms, same day"], ["filter", "Imbalance filter, 100 µs"], ["touch", "Naive: fill on touch"]];
+    table("port", ["Configuration", "Original", "New", "2025-26", "All"], N.map(([k, l]) => [l, ...["original", "new", "2025-26", "all"].map(g => usd(R.portfolio[g][k]))]));
+    const I = R.integrity_new;
+    $("scope").textContent = `New days: ${R.days.new.join(", ")}. ${R.missing.length ? "Missing: " + R.missing.join(", ") + "." : "None is missing."} Before fees. The book checks found ${f(I.engine_mismatch_msgs + I.orphan_refs + I.duplicate_refs + I.oversize_reductions + I.crossed_msgs_session, 0)} errors in ${f(I.book_messages, 0)} messages. Basis points are used because share splits make cents per share incomparable across years.`;
+  },
+
   checks() {
     const I = D.integrity, T = I.totals;
     if (D.tests) table("tests", ["Suite", "Passed", "Result"], Object.entries(D.tests.suites).map(([k, v]) => [k, f(v.passed, 0) + (v.unit ? " " + v.unit : ""), v.ok ? '<span class="ok">✓ pass</span>' : '<span class="no">✗ fail</span>']).concat((r => r ? [["Zero-size orders leave the real book unchanged (part of the real-data suite)", f(r.passed, 0) + " " + r.unit, r.ok ? '<span class="ok">✓ pass</span>' : '<span class="no">✗ fail</span>']] : [])(D.tests.suites["simulator, real data (C++)"])));
@@ -236,7 +259,7 @@ const P = {
     const ds = Object.keys(I.checks);
     plot("front", TK.map(t => ({ x: ds, y: ds.map(d => 100 * I.checks[d][t].exec_front_of_queue / I.checks[d][t].exec_session), name: t, mode: "lines+markers", line: { color: TC[t], width: 2 }, marker: { symbol: SYM[t], size: 9 } })), { title: "Displayed trades that hit the order I had first in line (%)", x: { type: "category" }, y: { range: [95, 100.3], t: "Axis starts at 95%" } });
     const qs = D.queue_skips.shares, qt = D.queue_skips.totals;
-    $("skipsay").textContent = `${f(qt.skips, 0)} trades (${pct(qs.skip_rate, 2)}) hit an order that was not first. In ${pct(qs.same_timestamp, 0)} of these the order in front traded at the same timestamp, so it was processed late rather than passed over. ${pct(qs.whole_dollar_of_skips, 0)} happen at whole-dollar prices, which hold ${pct(qs.whole_dollar_of_trades, 1)} of trades. None involve a replaced order.`;
+    $("skipsay").textContent = `${f(qt.skips, 0)} trades (${pct(qs.skip_rate, 2)}) hit an order that was not first. In ${pct(qs.same_timestamp, 0)} of these the order in front traded at the same timestamp, so it was processed late rather than passed over. ${pct(qs.whole_dollar_of_skips, 0)} happen at whole-dollar prices, which hold ${pct(qs.whole_dollar_of_trades, 1)} of trades. None involve a replaced order.` + (D.queue_skips.new_days ? ` On the ${D.replication.days.new.length} new days ${pct(D.queue_skips.new_days.shares.skip_rate, 2)} of trades skip, ${pct(D.queue_skips.new_days.shares.whole_dollar_of_skips, 0)} of them at whole-dollar prices.` : "");
     table("files", ["Day", "File", "Bytes, uncompressed", "Messages in file", "Truncated"], Object.entries(I.files).map(([d, v]) => [d, v.path, f(v.uncompressed_bytes, 0), f(v.frames, 0), v.truncated ? "yes" : "no"]));
     table("status", ["Number", "Status"], D.citable.status.map(s => [s.item, s.status]));
   }

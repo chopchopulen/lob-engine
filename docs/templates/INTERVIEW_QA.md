@@ -49,7 +49,7 @@ It is the weakest point. My volume is {{num(100*min(b(t)['share_of_displayed_vol
 Fills on one day share the same market and position, so they are not independent. I use the day as the unit: n = {{len(days)}}. A t-statistic over fills would be huge and meaningless.
 
 **17. Seven days is not much.**
-Agreed. It is enough to see an effect of several standard errors, as in AAPL ({{num(z(b('AAPL')['gross_per_share']),1)}}), and not enough for AMZN ({{num(z(b('AMZN')['gross_per_share']),1)}}). The days are one to four months apart, which helps independence, but they cover only one year or so.
+Agreed, so I repeated the study on {{len(RP['days']['new'])}} more days from 2019 to 2026. I fixed the days, six predictions and the code first. {{sum(p['held'] for p in RP['predictions'].values())}} of {{len(RP['predictions'])}} held. AMZN, which was unclear on seven days, now loses {{pm(RS['new']['AMZN']['gross_bps_base']['by_month'])}} bps with one value per month. The weak spots: eight of the new days are from one month, and WDAY's loss, {{pm(RS['new']['WDAY']['gross_bps_base']['by_month'])}} bps by month, cannot be told from zero.
 
 **18. Does order flow imbalance predict returns?**
 It explains them in the same window, with R² of {{pm(ofi('AAPL',10)['r2'])}} at 10 s in AAPL. For the next window, fitted on other days, R² is {{pm(ofi('AAPL',10)['pred_r2_oos'],4)}}. The first regression is close to accounting: OFI is built from the same quote changes that move the mid.

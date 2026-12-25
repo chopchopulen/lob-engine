@@ -60,6 +60,34 @@ All ten configurations, five tickers together, gross dollars a day:
 | The imbalance filter improves the 10 s value per share | Mostly wrong at 100 µs: better in 2 of 5 tickers |
 | The imbalance filter lowers fills | Right: 531,150 shares a day against 977,451 |
 
+## Replication on new days
+
+The day list, six predictions and the analysis code were committed before any of these days was analysed (PLAN.md 9). 14 new days, no parameter changed, 0 missing.
+
+| Prediction | Held |
+|---|---|
+| Gross P&L negative on average in at least 4 of 5 tickers | Yes |
+| No delay beats 1 ms (five tickers together) | Yes |
+| Real passive fills below zero after 10 s in at least 4 of 5 tickers | Yes |
+| Order flow R² at 10 s above 0.2 in the same window and under 0.01 in the next, every ticker | Yes |
+| Posting beats TWAP in every ticker | Yes |
+| At least 98% of trades hit the front of the queue | Yes |
+
+Gross P&L per share traded, in basis points of price:
+
+| Ticker | Original | New | New, by month | 2025-26, by month |
+|---|---:|---:|---:|---:|
+| AAPL | −0.29 ± 0.03 | −0.17 ± 0.02 | −0.17 ± 0.03 | −0.15 ± 0.05 |
+| AMZN | −0.46 ± 0.41 | −0.26 ± 0.04 | −0.31 ± 0.08 | −0.26 ± 0.03 |
+| ETSY | −1.71 ± 0.28 | −1.82 ± 0.24 | −1.87 ± 0.47 | −2.13 ± 0.80 |
+| NFLX | −0.67 ± 0.18 | −0.40 ± 0.07 | −0.57 ± 0.14 | −0.30 ± 0.03 |
+| WDAY | −1.47 ± 0.53 | −0.66 ± 0.22 | −0.60 ± 0.32 | −0.12 ± 0.46 |
+
+- Five tickers together: −$13,411 ± $1,415 a day on the new days, −$13,974 ± $3,594 on the original ones.
+- AMZN was unclear on seven days. On the new ones it loses 4.1 standard errors, counting by month.
+- WDAY stays unclear: counted by month it loses −0.60 ± 0.32 bps, which cannot be told from zero. The 2025-26 column has only 3 months, too few to judge any ticker alone.
+- Eight new days are from December 2025, so the columns by month are the safer ones. The 2021 forecasts are fitted on a single other day.
+
 ## What changed, by phase
 
 - **0, data.** Five of the seven raw days were missing and were downloaded again. Integrity checked for 35 ticker-days. Old studies rerun: 8 of 9 output files identical, the other equal to rounding.
@@ -67,8 +95,8 @@ All ten configurations, five tickers together, gross dollars a day:
 - **2, order flow.** New regressions at 1, 10 and 60 s, explaining and predicting.
 - **3, market maker.** Order-level book, simulator, tests, ten configurations. Follow-ups: real fills as a benchmark, order size, imbalance signal.
 - **4, execution.** TWAP, Almgren-Chriss at three risk levels, and posting then crossing.
-- **5, dashboard.** Nine pages, all read from one generated data file.
-- **6, verification.** Tests: all passed (engine (C++) 17; simulator, hand-built (C++) 8; provenance (Python) 3; analysis (Python) 9; simulator, real data (C++) 35 ticker-days). Every page opened in headless Chrome at two widths without script errors or empty charts.
+- **5, dashboard.** Ten pages, all read from one generated data file.
+- **6, verification.** Tests: all passed (engine (C++) 17; simulator, hand-built (C++) 8; provenance (Python) 3; analysis (Python) 10; simulator, real data (C++) 105 ticker-days). Every page opened in headless Chrome at two widths without script errors or empty charts.
 
 The benchmarked engine source was not touched, so its speed figures stand and were not measured again.
 
@@ -94,7 +122,7 @@ All are in `DECISIONS.md`. The ones that matter most:
 
 - "Built a C++17 Nasdaq ITCH 5.0 order book engine processing about 19.5M messages/s end to end, 17.17 ns mean per book operation."
 - "Validated order-level queue reconstruction against 761K real trades: 99.1% hit the order predicted to be first."
-- "Built a queue-aware market-making replay on 7 days and 5 stocks; showed that adverse selection exceeds spread capture, and that fill-on-touch overstates volume 2.6 times."
+- "Built a queue-aware market-making replay on 7 days and 5 stocks, then confirmed 6 of 6 pre-registered predictions on 14 new days; showed that adverse selection exceeds spread capture, and that fill-on-touch overstates volume 2.6 times."
 - "Showed that order flow imbalance explains 31-62% of 10-second price moves but under 0.3% of the next one, out of sample."
 
 ## Do not claim
@@ -107,7 +135,6 @@ All are in `DECISIONS.md`. The ones that matter most:
 
 ## Follow-ups
 
-1. More days; seven is the main limit on every conclusion.
-2. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
-3. Ask Nasdaq why some resting orders lose their place at whole-dollar prices.
-4. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).
+1. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
+2. Ask Nasdaq why some resting orders lose their place at whole-dollar prices.
+3. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).

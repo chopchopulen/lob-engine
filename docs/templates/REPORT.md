@@ -46,6 +46,25 @@ All ten configurations, five tickers together, gross dollars a day:
 | The imbalance filter improves the 10 s value per share | Mostly wrong at 100 µs: better in {{sum(cfg(t,'fifo_joinimb_100us')['mk_10s']['mean']>b(t)['mk_10s']['mean'] for t in TK)}} of {{len(TK)}} tickers |
 | The imbalance filter lowers fills | {{'Right' if pf('fifo_joinimb_100us')['shares']['mean'] < pf(BASE)['shares']['mean'] else 'Wrong'}}: {{num(pf('fifo_joinimb_100us')['shares']['mean'],0)}} shares a day against {{num(pf(BASE)['shares']['mean'],0)}} |
 
+## Replication on new days
+
+The day list, six predictions and the analysis code were committed before any of these days was analysed (PLAN.md 9). {{len(RP['days']['new'])}} new days, no parameter changed, {{len(RP['missing'])}} missing.
+
+| Prediction | Held |
+|---|---|
+{{rows(RP['predictions'].values(), lambda p: (p['text'], 'Yes' if p['held'] else 'No'))}}
+
+Gross P&L per share traded, in basis points of price:
+
+| Ticker | Original | New | New, by month | 2025-26, by month |
+|---|---:|---:|---:|---:|
+{{rows(TK, lambda t: (t, pm(RS['original'][t]['gross_bps_base']), pm(RS['new'][t]['gross_bps_base']), pm(RS['new'][t]['gross_bps_base']['by_month']), pm(RS['2025-26'][t]['gross_bps_base']['by_month'])))}}
+
+- Five tickers together: {{usd(RP['portfolio']['new']['base'])}} a day on the new days, {{usd(RP['portfolio']['original']['base'])}} on the original ones.
+- AMZN was unclear on seven days. On the new ones it loses {{num(z(RS['new']['AMZN']['gross_bps_base']['by_month']),1)}} standard errors, counting by month.
+- WDAY stays unclear: counted by month it loses {{pm(RS['new']['WDAY']['gross_bps_base']['by_month'])}} bps, which cannot be told from zero. The 2025-26 column has only {{RS['2025-26']['AAPL']['gross_bps_base']['by_month']['n_months']}} months, too few to judge any ticker alone.
+- Eight new days are from December 2025, so the columns by month are the safer ones. The 2021 forecasts are fitted on a single other day.
+
 ## What changed, by phase
 
 - **0, data.** Five of the seven raw days were missing and were downloaded again. Integrity checked for {{Z['ticker_days']}} ticker-days. Old studies rerun: {{sum(v=='identical' for v in P['files'].values())}} of {{len(P['files'])}} output files identical, the other equal to rounding.
@@ -53,7 +72,7 @@ All ten configurations, five tickers together, gross dollars a day:
 - **2, order flow.** New regressions at 1, 10 and 60 s, explaining and predicting.
 - **3, market maker.** Order-level book, simulator, tests, ten configurations. Follow-ups: real fills as a benchmark, order size, imbalance signal.
 - **4, execution.** TWAP, Almgren-Chriss at three risk levels, and posting then crossing.
-- **5, dashboard.** Nine pages, all read from one generated data file.
+- **5, dashboard.** Ten pages, all read from one generated data file.
 - **6, verification.** Tests: {{'all passed' if R['tests']['all_passed'] else 'FAILURES, see results/tests.json'}} ({{'; '.join(k+' '+str(v['passed'])+(' '+v['unit'] if 'unit' in v else '') for k,v in TS.items())}}). Every page opened in headless Chrome at two widths without script errors or empty charts.
 
 The benchmarked engine source was not touched, so its speed figures stand and were not measured again.
@@ -80,7 +99,7 @@ All are in `DECISIONS.md`. The ones that matter most:
 
 - "Built a C++17 Nasdaq ITCH 5.0 order book engine processing about {{K['end_to_end_msgs_per_s_millions']}}M messages/s end to end, {{K['latency_mean_ns']}} ns mean per book operation."
 - "Validated order-level queue reconstruction against {{num(Z['exec_session']/1000,0)}}K real trades: {{pct(Z['front_of_queue_share'],1)}} hit the order predicted to be first."
-- "Built a queue-aware market-making replay on 7 days and 5 stocks; showed that adverse selection exceeds spread capture, and that fill-on-touch overstates volume {{num(pf('touch_join_100us')['shares']['mean']/pf(BASE)['shares']['mean'],1)}} times."
+- "Built a queue-aware market-making replay on 7 days and 5 stocks, then confirmed {{sum(p['held'] for p in RP['predictions'].values())}} of {{len(RP['predictions'])}} pre-registered predictions on {{len(RP['days']['new'])}} new days; showed that adverse selection exceeds spread capture, and that fill-on-touch overstates volume {{num(pf('touch_join_100us')['shares']['mean']/pf(BASE)['shares']['mean'],1)}} times."
 - "Showed that order flow imbalance explains {{num(100*min(ofi(t,10)['r2']['mean'] for t in TK),0)}}-{{num(100*max(ofi(t,10)['r2']['mean'] for t in TK),0)}}% of 10-second price moves but under 0.3% of the next one, out of sample."
 
 ## Do not claim
@@ -93,7 +112,6 @@ All are in `DECISIONS.md`. The ones that matter most:
 
 ## Follow-ups
 
-1. More days; seven is the main limit on every conclusion.
-2. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
-3. Ask Nasdaq why some resting orders lose their place at whole-dollar prices.
-4. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).
+1. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
+2. Ask Nasdaq why some resting orders lose their place at whole-dollar prices.
+3. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).

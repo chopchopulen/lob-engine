@@ -14,14 +14,14 @@
    "ok": true
   },
   "analysis (Python)": {
-   "passed": 9,
+   "passed": 10,
    "ok": true
   },
   "simulator, real data (C++)": {
-   "passed": 35,
+   "passed": 105,
    "ok": true,
    "unit": "ticker-days",
-   "individual_checks": 8985464
+   "individual_checks": 39098756
   }
  }
 }

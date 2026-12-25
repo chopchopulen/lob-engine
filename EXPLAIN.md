@@ -138,3 +138,13 @@ $\log_{10}$ of shares. Blank areas far from the mid were not recorded; they are 
 - On every ticker-day: an agent with zero-size orders leaves the best prices identical after every message, and the full queue contents identical at every 2,000th.
 - Fills in the queue at a price never exceed shares traded at that price; the P&L identity is exact; the position limit is never broken.
 - Every dashboard number is compared with `results/*.json` by a test, and these documents are generated from the same files.
+
+## 12. Do the results hold on new days?
+
+A result found on one set of days may be luck. So the day list, six predictions and the code were committed first, and only then were 14 new days analysed. 6 of 6 predictions held.
+
+Two adjustments make old and new days comparable. Several of these stocks split, which divides the price and multiplies the share count, so cents per share mean different things in different years. The
+comparison therefore uses basis points: $10^4 \times$ P&L / value traded. And days in the same month resemble each other, so the page also averages each month first and treats months as the units. That
+leaves 6 values, and usually a larger error.
+
+**Chart: Gross P&L of the base configuration** compares the old and new days. AAPL loses −0.17 ± 0.02 bps on new days against −0.29 ± 0.03 before.

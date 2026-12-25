@@ -7,6 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+import mm_common
 import analyze_exec, analyze_mm, analyze_ofi, mm_common
 
 R = lambda n: json.load(open(ROOT / "results" / n))
@@ -67,6 +68,25 @@ def test_fee_rates_match_the_archived_price_list():
     f = R("fees.json")["rates"]
     assert f["remove"] == analyze_mm.TAKE_FEE
     assert {f[k] for k in ("standard_add_tape_c", "add_250k_tape_ab", "top_add")} <= set(analyze_mm.REBATES)
+
+
+def test_replication_is_complete_and_recomputes():
+    TICKERS = mm_common.TICKERS
+    r = R("replication.json")
+    assert set(r["days"]["new"]) | set(r["missing"]) == {mm_common.iso(d) for d in mm_common.NEW_DAYS} and not set(r["days"]["new"]) & set(r["days"]["original"])
+    old = R("mm_replay.json")
+    for t in TICKERS:
+        for g, days in r["days"].items():
+            v = np.array([r["by_day"][t][d]["gross_bps_base"] for d in days])
+            s = r["summary"][g][t]["gross_bps_base"]
+            assert s["mean"] == pytest.approx(v.mean()) and s["se"] == pytest.approx(v.std(ddof=1) / len(v) ** 0.5)
+            m = pd.Series(v, [d[:7] for d in days]).groupby(level=0).mean()
+            assert s["by_month"]["mean"] == pytest.approx(m.mean()) and s["by_month"]["se"] == pytest.approx(m.sem())
+        for d in r["days"]["original"]:  # the panel is untouched
+            assert r["by_day"][t][d]["gross_bps_base"] == pytest.approx(old["by_day"][t][d]["gross_bps"])
+    S = r["summary"]["new"]
+    n = {"a": sum(S[t]["gross_bps_base"]["mean"] < 0 for t in TICKERS), "c": sum(S[t]["real_mk_10s_bps"]["mean"] < 0 for t in TICKERS), "e": sum(S[t]["passive_minus_twap_bps"]["mean"] < 0 for t in TICKERS)}
+    assert all(r["predictions"][k]["count"] == v for k, v in n.items())
 
 
 def test_dashboard_matches_results():

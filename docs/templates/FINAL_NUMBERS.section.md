@@ -23,6 +23,15 @@ price with 100 shares, limit ±500, 100 µs delay, 09:35-15:55. "Value after 10 
 | Posting then crossing costs less than TWAP by {{'; '.join(t+' '+num(-ex(t,'passive')['minus_twap']['mean'],2)+' ± '+num(ex(t,'passive')['minus_twap']['se'],2) for t in TK)}} bps | `results/execution.json` | Before fees; simulated |
 | Trade classification error, same {{num(T['targets']['all_labelable']['buckets'],0)}} buckets: Lee-Ready {{num(mae('all_labelable','lee_ready')['pooled_mae'],3)}}, constant 50% {{num(mae('all_labelable','always_half')['pooled_mae'],3)}}, BVC {{num(mae('all_labelable','bvc')['pooled_mae'],3)}} | `results/trade_classification.json` | Replaces the comparison in section (a) |
 
+### Replication on {{len(RP['days']['new'])}} new days (fixed in advance, PLAN.md 9)
+
+| Number | Source | Caveat |
+|---|---|---|
+| {{sum(p['held'] for p in RP['predictions'].values())}} of {{len(RP['predictions'])}} predictions held | `results/replication.json` | Days: {{', '.join(RP['days']['new'])}} |
+| Gross P&L, five tickers: {{usd(RP['portfolio']['new']['base'])}} a day | `results/replication.json` | Before fees; eight days are from one month |
+| Gross P&L in bps of price, one value per month: {{'; '.join(t+' '+pm(RS['new'][t]['gross_bps_base']['by_month']) for t in TK)}} | `results/replication.json` | {{RS['new']['AAPL']['gross_bps_base']['by_month']['n_months']}} months |
+| Book: {{RI['engine_mismatch_msgs']}} disagreements in {{num(RI['book_messages'],0)}} messages; {{pct(RI['exec_front_of_queue']/RI['exec_session'],1)}} of {{num(RI['exec_session'],0)}} trades hit the front of the queue | `results/replication.json` | |
+
 ### Not claimable
 
 - "BVC beats Lee-Ready". Wrong comparison; retired (AUDIT.md 1).
@@ -30,6 +39,7 @@ price with 100 shares, limit ±500, 100 µs delay, 09:35-15:55. "Value after 10 
 - That the imbalance filter improves quality. It cuts the loss in dollars mostly by trading less.
 - A Sharpe ratio, a return on capital, or a t-statistic over fills.
 - That this strategy would lose or make these amounts live.
+- That WDAY's loss is confirmed on the new days: counted by month it is not distinguishable from zero.
 
 ### Open
 

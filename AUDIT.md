@@ -47,7 +47,8 @@ Tested on all 6,990 cases with `tools/queue_skips.cpp` (`results/queue_skips.jso
 | The feed lists one event's trades in a different order | The skipped order trades at the same timestamp | True for 58%. Explains part |
 
 84% of skips are at whole-dollar prices, which hold 7.5% of trades: the rate is 10.3% there and 0.16% elsewhere. 33% are in the first five
-minutes, before the simulated maker starts. The pattern suggests that some orders have a later priority than their arrival in the feed, for a reason the feed does not show. **That
+minutes, before the simulated maker starts. The pattern suggests that some orders have a later priority than their arrival in the feed, for a reason the feed does not show. On the 14 new days, a check not planned in advance finds the same: 13.5% at whole-dollar prices against
+0.28% elsewhere, and 85% of skipped orders trade at the same timestamp. **That
 last step is a guess, and the cause stays open.** The simulator is unchanged; while it trades, 0.68% of trades are affected.
 
 ## 5. The README's sample output was out of date

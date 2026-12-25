@@ -46,3 +46,5 @@ Each entry: what I chose, why, and what the alternative was.
 18. **Nasdaq's fees are now confirmed (supersedes the open part of 5).** Copies of Nasdaq's own price list, archived close to every panel day, show the same rates each time.
     `scripts/fetch_fees.py` reads them. The standard rebate, $0.0015 for Nasdaq-listed stocks, was not in the rebate grid of PLAN.md, so it was added; every other cell is still reported.
 19. **Replication days are streamed, not stored.** Fourteen days are about 150 GB compressed. `scripts/stream_itch.py` slices them on the fly and keeps only the five tickers. gunzip's checksum guards against damage.
+20. **The original seven days stay the headline after replication.** Merging the new days into them after seeing the results would blur which numbers were confirmed and which were found. Both are shown side by side.
+21. **The queue-skip check on the new days was not planned in advance** and is labelled that way. It reuses the same tool without changes.

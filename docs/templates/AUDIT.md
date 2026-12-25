@@ -46,7 +46,8 @@ Tested on all {{num(QT['skips'],0)}} cases with `tools/queue_skips.cpp` (`result
 | The feed lists one event's trades in a different order | The skipped order trades at the same timestamp | True for {{pct(Q['same_timestamp'],0)}}. Explains part |
 
 {{pct(Q['whole_dollar_of_skips'],0)}} of skips are at whole-dollar prices, which hold {{pct(Q['whole_dollar_of_trades'],1)}} of trades: the rate is {{pct(Q['skip_rate_whole_dollar'],1)}} there and {{pct(Q['skip_rate_other_prices'],2)}} elsewhere. {{pct(Q['first_5min_of_skips'],0)}} are in the first five
-minutes, before the simulated maker starts. The pattern suggests that some orders have a later priority than their arrival in the feed, for a reason the feed does not show. **That
+minutes, before the simulated maker starts. The pattern suggests that some orders have a later priority than their arrival in the feed, for a reason the feed does not show. On the {{len(RP['days']['new'])}} new days, a check not planned in advance finds the same: {{pct(QN['skip_rate_whole_dollar'],1)}} at whole-dollar prices against
+{{pct(QN['skip_rate_other_prices'],2)}} elsewhere, and {{pct(QN['same_timestamp'],0)}} of skipped orders trade at the same timestamp. **That
 last step is a guess, and the cause stays open.** The simulator is unchanged; while it trades, {{pct(Q['skip_rate_0935_1555'],2)}} of trades are affected.
 
 ## 5. The README's sample output was out of date

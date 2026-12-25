@@ -2,7 +2,7 @@
 import json
 from mm_common import *
 
-FILES = ["integrity", "ofi", "mm_replay", "mm_paths", "execution", "trade_classification", "samples", "citable", "tests", "extras", "fees", "queue_skips"]
+FILES = ["integrity", "ofi", "mm_replay", "mm_paths", "execution", "trade_classification", "samples", "citable", "tests", "extras", "fees", "queue_skips", "replication"]
 
 
 def main():

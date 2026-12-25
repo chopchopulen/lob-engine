@@ -18,6 +18,8 @@ Three research results come out of it, all on real Nasdaq data (five stocks, sev
 - **BVC is a poor trade classifier.** Scored against true sides from the feed, its error (0.198) is worse than always answering 50% (0.118);
   Lee-Ready's is 0.031. An earlier version of this page claimed the opposite; see [`AUDIT.md`](AUDIT.md).
 
+The same code then ran on 14 new days up to 2026-06-12, with six predictions fixed in advance: 6 held.
+
 **Dashboard:** open [`dashboard/index.html`](dashboard/index.html) in a browser. **Full write-up:** [`REPORT.md`](REPORT.md).
 <!-- /mm-replay:readme_top -->
 

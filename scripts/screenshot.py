@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from mm_common import *
 
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-PAGES = ["index", "replay", "heatmap", "queue", "mm", "ofi", "classify", "execution", "checks"]
+PAGES = ["index", "replay", "heatmap", "queue", "mm", "ofi", "classify", "execution", "replication", "checks"]
 NODE = r"""
 const p=require('puppeteer-core');(async()=>{const [,,chrome,out,w,...pages]=process.argv;
 const b=await p.launch({executablePath:chrome,headless:true,args:['--allow-file-access-from-files']});let bad=0;

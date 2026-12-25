@@ -50,7 +50,7 @@ It is the weakest point. My volume is 13% to 20% of displayed volume. With one-s
 Fills on one day share the same market and position, so they are not independent. I use the day as the unit: n = 7. A t-statistic over fills would be huge and meaningless.
 
 **17. Seven days is not much.**
-Agreed. It is enough to see an effect of several standard errors, as in AAPL (6.0), and not enough for AMZN (1.1). The days are one to four months apart, which helps independence, but they cover only one year or so.
+Agreed, so I repeated the study on 14 more days from 2019 to 2026. I fixed the days, six predictions and the code first. 6 of 6 held. AMZN, which was unclear on seven days, now loses −0.31 ± 0.08 bps with one value per month. The weak spots: eight of the new days are from one month, and WDAY's loss, −0.60 ± 0.32 bps by month, cannot be told from zero.
 
 **18. Does order flow imbalance predict returns?**
 It explains them in the same window, with R² of 0.62 ± 0.04 at 10 s in AAPL. For the next window, fitted on other days, R² is 0.0005 ± 0.0009. The first regression is close to accounting: OFI is built from the same quote changes that move the mid.
