@@ -131,3 +131,33 @@ with `join`: 10 configurations per ticker-day, all reported.
   the no-impact assumption is nearly exact, so this tests how much the base result depends on it.
 - **Imbalance signal.** Mean mid change over the next 1 s and 10 s by bid share of touch size, in five equal-width
   buckets, sampled each second. Asks whether the 0.3 filter threshold sits on a real signal.
+
+## 9. Replication on new days (written before any of these days was downloaded in full)
+
+**Which days.** Every full-session Nasdaq ITCH 5.0 day in the public archive listing on 2026-12-24 that is not already in the panel. The only one
+left out is 2025-11-28, a half day (13:00 close). That gives 14 days: 2019-10-18; 2021-07-13, 2021-08-13; 2025-12-08 to 12 and 16 to 18; 2026-05-15, 2026-05-18, 2026-06-12.
+Before downloading I looked only at the first messages of nine of them, to confirm the format. If the server fails on a day it is listed as missing, never replaced.
+
+**No parameter changes.** Same tickers, same ten configurations, same fill rules, same hours. The original seven days stay the main result. New days are reported next to them:
+
+- *Original*: the 7 panel days. *New*: the 14 new days. *All*: 21 days. *2025-26*: the 11 most recent, because market structure and share prices changed (splits).
+- Splits make cents per share incomparable across years, so the comparison is in basis points of price.
+- Eight of the new days fall in December 2025. They are close together and share a market regime, so 14 days carry less evidence than 14 spread-out days would.
+  SEs are also given with the calendar month as the unit.
+- Gross only. No fees for the new dates.
+- Execution parents: 5% of the ticker's ten-minute volume, computed within the original and new groups separately.
+
+**Predictions.** (a) Gross P&L is negative on average in at least four of five tickers. (b) No delay beats 1 ms.
+(c) Real passive fills are worth less than zero after 10 s in at least four of five. (d) Same-window OFI R² above 0.2 and next-window R² under 0.01 at 10 s in every ticker.
+(e) Posting beats TWAP in every ticker. (f) At least 98% of trades hit the front of my queue.
+
+## 10. Trades that skip the front of the queue (written after a count, before any explanation was tested)
+
+For each execution of an order that was not first in line, record the front order's size, age, type and what happens to it next. Candidate causes and what each predicts:
+
+1. *Wrong priority for replaced orders*: skipped orders would mostly come from `U` messages.
+2. *Self-match prevention*: the skipped order survives because it belongs to the incoming trader. Then the same order is skipped by every execution of one incoming order, but trades normally with others later.
+   In "cancel oldest" mode it would instead be cancelled at the same timestamp.
+3. *Message order inside one matching event*: the feed reports the same fills in a different order. Then the skipped order is executed at the same timestamp, moments later, and nothing was really skipped.
+
+Whatever is left stays "unexplained".
