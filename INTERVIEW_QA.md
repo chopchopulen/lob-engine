@@ -11,7 +11,7 @@ Because the reason is the lesson. It earns $23,104 ± $2,424 a day in spread and
 Each order has an ID in the feed, so I keep arrival order at each price. When I join, everything displayed is ahead of me; trades and cancels of those orders move me up. I tested it on real trades: 99.1% of 760,557 hit the order I had first.
 
 **4. What about the other 0.9%?**
-They come in bursts where one front order is passed over. In the days I inspected, none came from replaced orders. Self-match prevention would look like that, but the feed does not say, so I call it unexplained.
+In 58% of those the order in front traded at the same timestamp, just later in the list. I tested three causes. None of the skipped orders was a replacement. Only 2 of 6,990 were cancelled on the spot, as one form of self-match prevention would do. And when trading returned to a skipped order, the previous order had been fully used up in all 1,194 cases, which does not look like a second incoming order. The odd fact is that 84% happen at whole-dollar prices. It looks as if some orders have a later priority than the feed shows, but I cannot prove that.
 
 **5. When exactly are you filled?**
 Three cases. A trade reaches an order behind me at my price. A trade prints at a worse price, so the market passed me. Or a new real order is priced to trade with my outdated quote. In AAPL the last kind is 29% of my volume.
@@ -29,7 +29,7 @@ I ran the same measure on the passive side of every real displayed trade. In AAP
 This data cannot show it, but there are candidates: rebates, choosing when to quote, better queue positions, hedging, signals from other venues, and trading with less informed flow elsewhere. Also, a markout measures an average fill, and good firms do not get average fills.
 
 **10. How much rebate would you need?**
-AAPL 0.91 ± 0.14¢; AMZN 10.11 ± 7.65¢; ETSY 1.00 ± 0.18¢; NFLX 2.44 ± 0.53¢; WDAY 2.90 ± 0.96¢ per share. The best Nasdaq tier I confirmed for late 2019 was 0.305¢. The AMZN figure has a standard error too wide to say much.
+AAPL 0.91 ± 0.14¢; AMZN 10.11 ± 7.65¢; ETSY 1.00 ± 0.18¢; NFLX 2.44 ± 0.53¢; WDAY 2.90 ± 0.96¢ per share. Nasdaq's standard rebate was 0.15¢ and its best tier 0.305¢, so fees do not rescue the strategy. The AMZN figure has a standard error too wide to say much.
 
 **11. Why does speed help?**
 The delay decides how long an outdated quote stays exposed. No delay beats 1 ms by $11,609 ± $2,665 a day, paired by day. It narrows the loss but does not remove it: even with none the total is −$8,818 ± $3,225.

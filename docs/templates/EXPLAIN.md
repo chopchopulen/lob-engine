@@ -21,7 +21,8 @@ Trades go to the best price first and, at one price, to the order that arrived f
 $Q$ falls when an earlier order trades or cancels. Changes to later orders do not matter.
 
 **Is the rebuilt queue right?** Each trade message names the resting order that was hit. If the queue is right, it should be the oldest order at that price.
-It was in {{pct(Z['front_of_queue_share'],2)}} of {{num(Z['exec_session'],0)}} trades. The rest are unexplained.
+It was in {{pct(Z['front_of_queue_share'],2)}} of {{num(Z['exec_session'],0)}} trades. In {{pct(Q['same_timestamp'],0)}} of the other cases the order in front traded at the same timestamp, only later in the list.
+The rest are unexplained (`AUDIT.md` 4).
 
 **Chart: One simulated order.** The solid line is $Q$ over time, the dotted line all shares at that price. Orange marks are trades ahead of me; the star is my fill.
 
@@ -70,9 +71,9 @@ $$ C_T + q_T m_T = \underbrace{\sum_i s_i (m_{t_i} - p_i)\,n_i}_{\text{spread ea
 For the five tickers together the average day is {{usd(pf(BASE)['spread'])}} of spread, {{usd(pf(BASE)['reval'])}} of inventory moves, and
 {{usd(pf(BASE)['gross'])}} gross.
 
-**Fees.** Net $=$ gross $+$ rebate × shares made $-$ remove fee × shares closed $-$ the SEC's Section 31 fee on sales. I could not confirm Nasdaq's
-base rebate on each date, so net is a table over rebates. The *break-even rebate* is the rebate that makes net zero: {{c(b('AAPL')['breakeven_rebate'])}} in AAPL, against 0.305¢ for the
-best tier found in a filing.
+**Fees.** Net $=$ gross $+$ rebate × shares made $-$ remove fee × shares closed $-$ the SEC's Section 31 fee on sales. Nasdaq's archived
+price lists give the same three rates near every panel day: {{num(100*F['standard_add_tape_c'],2)}}¢ standard rebate for Nasdaq-listed stocks, {{num(100*F['top_add'],3)}}¢ for the largest firms, {{num(100*F['remove'],2)}}¢ to remove. At the standard
+rebate the five tickers net {{usd(pf(BASE)['net']['0.0015'])}} a day; at the best, {{usd(pf(BASE)['net']['0.00305'])}}. The *break-even rebate* is the one that makes net zero: {{c(b('AAPL')['breakeven_rebate'])}} in AAPL.
 
 ## 6. Fill models and delay
 

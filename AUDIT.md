@@ -37,9 +37,18 @@ golden test fixtures and break byte-for-byte reproduction of the archived files.
 
 ## 4. About 0.9% of trades skip the front of the reconstructed queue
 
-They come in bursts at one timestamp in which one order at the front is passed over. In the days inspected none
-came from a replaced order, so the priority rule for replaces is not the cause. Self-match prevention would look like
-this, but the feed does not say, so that is a guess. Kept as is: the simulator treats these like any other trade.
+Tested on all 6,990 cases with `tools/queue_skips.cpp` (`results/queue_skips.json`):
+
+| Explanation | Prediction | Finding |
+|---|---|---|
+| I gave replaced orders the wrong priority | Skipped orders come from replaces | 0 did. Ruled out |
+| Self-match prevention cancels the resting order | It is cancelled at the same timestamp | 2 were. Ruled out as a main cause |
+| Self-match prevention leaves it resting, then another incoming order reaches it | The order traded just before it is often only partly used | Fully used in 1,194 of 1,194. Does not fit |
+| The feed lists one event's trades in a different order | The skipped order trades at the same timestamp | True for 58%. Explains part |
+
+84% of skips are at whole-dollar prices, which hold 7.5% of trades: the rate is 10.3% there and 0.16% elsewhere. 33% are in the first five
+minutes, before the simulated maker starts. The pattern suggests that some orders have a later priority than their arrival in the feed, for a reason the feed does not show. **That
+last step is a guess, and the cause stays open.** The simulator is unchanged; while it trades, 0.68% of trades are affected.
 
 ## 5. The README's sample output was out of date
 

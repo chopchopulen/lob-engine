@@ -6,6 +6,10 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 SIM, SLICES, RESULTS = ROOT / "data" / "sim", ROOT / "data" / "slices", ROOT / "results"
 DAYS = ["20190130", "20190327", "20190730", "20190830", "20191030", "20191230", "20200130"]
+# Replication days (PLAN.md 9) and their names in Nasdaq's public archive.
+NEW_DAYS = {"20191018": "S101819-v50.txt.gz", "20210713": "S071321-v50.txt.gz", "20210813": "S081321-v50.txt.gz",
+            **{f"202512{d:02d}": f"S12{d:02d}25-v50.txt.gz" for d in (8, 9, 10, 11, 12, 16, 17, 18)},
+            "20260515": "itch50_05_15.gz", "20260518": "itch50_05_18.gz", "20260612": "S061226-v50.txt.gz"}
 TICKERS = ["AAPL", "AMZN", "ETSY", "NFLX", "WDAY"]
 BASE = "fifo_join_100us"
 SEC31_PER_USD = {d: (13.00e-6 if d < "20190416" else 20.70e-6) for d in DAYS}

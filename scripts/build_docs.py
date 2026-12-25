@@ -26,7 +26,7 @@ def usd(o, d=0):
 
 NS = dict(R=R, M=M, X=X, I=I, T=T, E=E, O=O, K=R["citable"], Z=I["totals"], P=R["reproduction"], TS=R["tests"]["suites"], TK=TICKERS, num=num, pm=pm, usd=usd,
           c=lambda o, d=2: pm(o, d, 100) + "¢", pct=lambda x, d=1: num(100 * x, d) + "%", b=lambda t: M["configs"][t][BASE], cfg=lambda t, n: M["configs"][t][n],
-          pf=lambda n: M["portfolio"][n], PP=M["portfolio_paired"], real=lambda t, k="mk_10s": X["real_makers"][t]["all"][k], ofi=lambda t, h: O["tickers"][t][str(h)],
+          pf=lambda n: M["portfolio"][n], PP=M["portfolio_paired"], F=R["fees"]["rates"], Q=R["queue_skips"]["shares"], QT=R["queue_skips"]["totals"], FS=R["fees"]["snapshots"], real=lambda t, k="mk_10s": X["real_makers"][t]["all"][k], ofi=lambda t, h: O["tickers"][t][str(h)],
           ex=lambda t, s: E["tickers"][t][s], mae=lambda tgt, m: T["targets"][tgt]["methods"][m], z=lambda o: abs(o["mean"] / o["se"]), BASE=BASE, days=M["days"],
           rng=lambda f, k=1, d=2: f"{num(min(f(t) for t in TICKERS)*k, d)} to {num(max(f(t) for t in TICKERS)*k, d)}", iso=iso, DAYS=DAYS)
 

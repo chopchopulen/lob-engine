@@ -43,3 +43,6 @@ Each entry: what I chose, why, and what the alternative was.
 16. **Documents are generated from templates,** and a test fails if they are out of date. That is how "never type a number by hand" is enforced.
 17. **Stopped after ideas 11, 12 and 15.** Quoting inside the spread would lean on the weakest assumption, no impact, so its
     result would be hard to defend.
+18. **Nasdaq's fees are now confirmed (supersedes the open part of 5).** Copies of Nasdaq's own price list, archived close to every panel day, show the same rates each time.
+    `scripts/fetch_fees.py` reads them. The standard rebate, $0.0015 for Nasdaq-listed stocks, was not in the rebate grid of PLAN.md, so it was added; every other cell is still reported.
+19. **Replication days are streamed, not stored.** Fourteen days are about 150 GB compressed. `scripts/stream_itch.py` slices them on the fly and keeps only the five tickers. gunzip's checksum guards against damage.

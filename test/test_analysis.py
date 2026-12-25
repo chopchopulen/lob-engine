@@ -58,9 +58,15 @@ def test_results_identity():
     for t, days in r["by_day"].items():
         for d, v in days.items():
             assert v["gross"] == pytest.approx(v["spread"] + v["reval"] - v["exit_cost"], abs=1e-3)
-            assert v["net"]["0.002"] == pytest.approx(v["gross"] + 0.002 * v["shares"] - 0.003 * v["exit_shares"] - v["sec31"], abs=1e-2)
+            assert v["net"]["0.0015"] == pytest.approx(v["gross"] + 0.0015 * v["shares"] - 0.003 * v["exit_shares"] - v["sec31"], abs=1e-2)
         g = [v["gross"] for v in days.values()]
         assert r["configs"][t][r["base"]]["gross"]["mean"] == pytest.approx(np.mean(g))
+
+
+def test_fee_rates_match_the_archived_price_list():
+    f = R("fees.json")["rates"]
+    assert f["remove"] == analyze_mm.TAKE_FEE
+    assert {f[k] for k in ("standard_add_tape_c", "add_250k_tape_ab", "top_add")} <= set(analyze_mm.REBATES)
 
 
 def test_dashboard_matches_results():

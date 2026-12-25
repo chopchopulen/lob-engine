@@ -85,12 +85,14 @@ price with 100 shares, limit ±500, 100 µs delay, 09:35-15:55. "Value after 10 
 | Number | Source | Caveat |
 |---|---|---|
 | Book integrity: 0 errors and 0 disagreements between two independent books over 20,899,165 book messages, 35 ticker-days | `results/integrity.json` | Compares the top ten prices a side and the order count after each message |
-| Queue model: 99.1% of 760,557 displayed trades hit the order reconstructed as first in line | `results/integrity.json` | The rest are unexplained (AUDIT.md 4) |
+| Queue model: 99.1% of 760,557 displayed trades hit the order reconstructed as first in line | `results/integrity.json` | See AUDIT.md 4 for the rest |
 | Gross P&L, five tickers: −$13,974 ± $3,594 a day | `results/mm_replay.json` | Simulated; before fees; no market impact assumed |
 | Gross P&L per share: AAPL −0.69 ± 0.11¢; AMZN −8.43 ± 7.61¢; ETSY −0.95 ± 0.18¢; NFLX −2.14 ± 0.55¢; WDAY −2.74 ± 0.95¢ | `results/mm_replay.json` | AMZN is not distinguishable from zero |
 | Spread earned at the fill: AAPL 0.62 ± 0.10¢; AMZN 15.50 ± 0.85¢; ETSY 0.98 ± 0.12¢; NFLX 3.83 ± 0.39¢; WDAY 3.94 ± 0.28¢ | `results/mm_replay.json` | Against the mid just before the fill |
 | Value after 10 s, simulated: AAPL −0.67 ± 0.09¢; AMZN −6.50 ± 1.76¢; ETSY −0.77 ± 0.08¢; NFLX −1.92 ± 0.30¢; WDAY −1.88 ± 0.35¢ | `results/mm_replay.json` | |
 | Value after 10 s, all real passive fills: AAPL −0.61 ± 0.07¢; AMZN −5.71 ± 2.25¢; ETSY −0.79 ± 0.13¢; NFLX −1.22 ± 0.33¢; WDAY −1.37 ± 0.42¢ | `results/extras.json` | Displayed fills only |
+| Net P&L, five tickers, a day: −$15,447 ± $3,581 at Nasdaq's standard rebate, −$13,932 ± $3,571 at the best tier | `results/mm_replay.json`, `results/fees.json` | After exchange and SEC fees only |
+| Nasdaq fees on the panel dates, ¢ per share: standard rebate 0.15, best rebate 0.305, remove 0.30 | `results/fees.json` | Nasdaq-listed stocks; 5 archived price lists |
 | Latency: no delay beats 1 ms by $11,609 ± $2,665 a day gross, paired by day | `results/mm_replay.json` | Five tickers together |
 | Fill on touch trades 2.6 times the volume of the queue-aware model | `results/mm_replay.json` | |
 | Same-window OFI R² at 10 s: AAPL 0.62 ± 0.04; AMZN 0.42 ± 0.04; ETSY 0.35 ± 0.04; NFLX 0.42 ± 0.03; WDAY 0.31 ± 0.03 | `results/ofi.json` | Explains, does not predict |
@@ -101,15 +103,14 @@ price with 100 shares, limit ±500, 100 µs delay, 09:35-15:55. "Value after 10 
 ### Not claimable
 
 - "BVC beats Lee-Ready". Wrong comparison; retired (AUDIT.md 1).
-- Any net P&L as *the* net P&L. Nasdaq's base rebate on these dates was not confirmed; net is a sensitivity table.
+- Net P&L without naming the rebate tier. It also leaves out clearing and connection costs.
 - That the imbalance filter improves quality. It cuts the loss in dollars mostly by trading less.
 - A Sharpe ratio, a return on capital, or a t-statistic over fills.
 - That this strategy would lose or make these amounts live.
 
 ### Open
 
-- Why 0.9% of trades skip the front of the queue.
-- Nasdaq's base add credit and remove fee on each date.
+- What makes some orders lose their place, mostly at whole-dollar prices (AUDIT.md 4).
 - How results change with quotes on other exchanges visible.
 <!-- /mm-replay:final_numbers -->
 

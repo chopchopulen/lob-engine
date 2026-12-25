@@ -11,7 +11,7 @@ def run(cmd, cwd=ROOT):
 
 def main():
     out, ok = {}, True
-    slices = sorted(SLICES.glob("*_*.itch"))
+    slices = sorted(s for s in SLICES.glob("*_*.itch") if (SLICES / f"{s.name[:8]}.json").exists())  # finished days only
     with ThreadPoolExecutor(8) as ex:
         eng = ex.submit(run, ["./lob_test"], ROOT / "build")
         hand = ex.submit(run, ["build/mm_test"])

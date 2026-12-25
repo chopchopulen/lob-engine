@@ -15,6 +15,8 @@ Double-click `dashboard/index.html`. It needs no server and no internet connecti
 | Number | Value | Source |
 |---|---|---|
 | Gross P&L a day, five tickers | −$13,974 ± $3,594 | `results/mm_replay.json` |
+| Net P&L a day at Nasdaq's standard rebate (0.15¢) | −$15,447 ± $3,581 | `results/mm_replay.json`, `results/fees.json` |
+| Net P&L a day at its best rebate (0.305¢) | −$13,932 ± $3,571 | same |
 | Spread earned a day | $23,104 ± $2,424 | `results/mm_replay.json` |
 | No delay minus 1 ms delay, a day | $11,609 ± $2,665 | `results/mm_replay.json` |
 | Volume if filled on touch, against the queue model | 2.6 times | `results/mm_replay.json` |
@@ -66,7 +68,7 @@ All ten configurations, five tickers together, gross dollars a day:
 - **3, market maker.** Order-level book, simulator, tests, ten configurations. Follow-ups: real fills as a benchmark, order size, imbalance signal.
 - **4, execution.** TWAP, Almgren-Chriss at three risk levels, and posting then crossing.
 - **5, dashboard.** Nine pages, all read from one generated data file.
-- **6, verification.** Tests: all passed (engine (C++) 17; simulator, hand-built (C++) 8; provenance (Python) 3; analysis (Python) 8; simulator, real data (C++) 35 ticker-days). Every page opened in headless Chrome at two widths without script errors or empty charts.
+- **6, verification.** Tests: FAILURES, see results/tests.json (engine (C++) 17; simulator, hand-built (C++) 8; provenance (Python) 3; analysis (Python) 8; simulator, real data (C++) 35 ticker-days). Every page opened in headless Chrome at two widths without script errors or empty charts.
 
 The benchmarked engine source was not touched, so its speed figures stand and were not measured again.
 
@@ -77,14 +79,14 @@ Details in `AUDIT.md`.
 1. **The README's claim that BVC beats Lee-Ready was wrong.** The two were scored on different trades. Corrected.
 2. One July trade file was cut short, which shifted a few classification figures slightly. Rebuilt; the old file is kept.
 3. The `trade_imbalance` feature column is total volume, not an imbalance. Not used by any result; left as is.
-4. About 0.9% of trades skip the front of the queue, cause unknown.
+4. About 0.9% of trades skip the front of the queue, mostly at whole-dollar prices. Three explanations were tested; part is the order in which the feed lists trades, and the rest is open.
 5. The README's sample output showed an old running time. Labelled.
 
 ## Main decisions
 
 All are in `DECISIONS.md`. The ones that matter most:
 
-- Gross P&L is the headline, because Nasdaq's base rebate on these dates could not be confirmed.
+- Gross P&L is the headline, because the rebate depends on a firm's size. Net is given at every confirmed tier.
 - Fills include the cases where the market runs past an outdated quote.
 - The trading day is the unit of evidence, so n = 7.
 
@@ -99,14 +101,13 @@ All are in `DECISIONS.md`. The ones that matter most:
 
 - That BVC beats Lee-Ready.
 - A profitable strategy, a Sharpe ratio, or live trading results.
-- A single net P&L figure; it depends on an unconfirmed rebate.
+- A net P&L figure without its rebate tier.
 - p99 or p999 latency, or 17 ns "per message" (it is per book operation).
 - That order flow imbalance predicts returns.
 
 ## Follow-ups
 
 1. More days; seven is the main limit on every conclusion.
-2. Confirm the 2019 Nasdaq fee schedule by hand. SEC pages refused automated access.
-3. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
-4. Find out why some trades skip the queue.
-5. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).
+2. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
+3. Ask Nasdaq why some resting orders lose their place at whole-dollar prices.
+4. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).

@@ -14,6 +14,8 @@ Double-click `dashboard/index.html`. It needs no server and no internet connecti
 | Number | Value | Source |
 |---|---|---|
 | Gross P&L a day, five tickers | {{usd(pf(BASE)['gross'])}} | `results/mm_replay.json` |
+| Net P&L a day at Nasdaq's standard rebate ({{num(100*F['standard_add_tape_c'],2)}}¢) | {{usd(pf(BASE)['net']['0.0015'])}} | `results/mm_replay.json`, `results/fees.json` |
+| Net P&L a day at its best rebate ({{num(100*F['top_add'],3)}}¢) | {{usd(pf(BASE)['net']['0.00305'])}} | same |
 | Spread earned a day | {{usd(pf(BASE)['spread'])}} | `results/mm_replay.json` |
 | No delay minus 1 ms delay, a day | {{usd(PP['zero_minus_1ms'])}} | `results/mm_replay.json` |
 | Volume if filled on touch, against the queue model | {{num(pf('touch_join_100us')['shares']['mean']/pf(BASE)['shares']['mean'],1)}} times | `results/mm_replay.json` |
@@ -63,14 +65,14 @@ Details in `AUDIT.md`.
 1. **The README's claim that BVC beats Lee-Ready was wrong.** The two were scored on different trades. Corrected.
 2. One July trade file was cut short, which shifted a few classification figures slightly. Rebuilt; the old file is kept.
 3. The `trade_imbalance` feature column is total volume, not an imbalance. Not used by any result; left as is.
-4. About {{pct(1-Z['front_of_queue_share'],1)}} of trades skip the front of the queue, cause unknown.
+4. About {{pct(1-Z['front_of_queue_share'],1)}} of trades skip the front of the queue, mostly at whole-dollar prices. Three explanations were tested; part is the order in which the feed lists trades, and the rest is open.
 5. The README's sample output showed an old running time. Labelled.
 
 ## Main decisions
 
 All are in `DECISIONS.md`. The ones that matter most:
 
-- Gross P&L is the headline, because Nasdaq's base rebate on these dates could not be confirmed.
+- Gross P&L is the headline, because the rebate depends on a firm's size. Net is given at every confirmed tier.
 - Fills include the cases where the market runs past an outdated quote.
 - The trading day is the unit of evidence, so n = {{len(days)}}.
 
@@ -85,14 +87,13 @@ All are in `DECISIONS.md`. The ones that matter most:
 
 - That BVC beats Lee-Ready.
 - A profitable strategy, a Sharpe ratio, or live trading results.
-- A single net P&L figure; it depends on an unconfirmed rebate.
+- A net P&L figure without its rebate tier.
 - p99 or p999 latency, or 17 ns "per message" (it is per book operation).
 - That order flow imbalance predicts returns.
 
 ## Follow-ups
 
 1. More days; seven is the main limit on every conclusion.
-2. Confirm the 2019 Nasdaq fee schedule by hand. SEC pages refused automated access.
-3. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
-4. Find out why some trades skip the queue.
-5. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).
+2. Quote inside wide spreads (AMZN, WDAY). Not done, because the no-impact assumption is weakest there.
+3. Ask Nasdaq why some resting orders lose their place at whole-dollar prices.
+4. Run AddressSanitizer on Linux. On this machine it hangs even for an empty program, so the July hang was not this code. UndefinedBehaviorSanitizer reports nothing (AUDIT.md 9).

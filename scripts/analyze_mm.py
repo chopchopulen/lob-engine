@@ -7,8 +7,8 @@ import numpy as np
 import pandas as pd
 from mm_common import *
 
-REBATES = [0.0, 0.0010, 0.0020, 0.0030, 0.00305]
-TAKE_FEE = 0.0030  # Reg NMS access-fee cap: an upper bound for the exit trade
+REBATES = [0.0, 0.0010, 0.0015, 0.0020, 0.0030, 0.00305]  # 0.0015 is Nasdaq's standard rate, confirmed later: results/fees.json
+TAKE_FEE = 0.0030  # Nasdaq's remove fee on every panel day: results/fees.json
 HOR = ["1s", "10s", "60s"]
 AHEAD_EDGES, AHEAD_LABELS = [-1, 100, 200, 500, 1000, 1e12], ["0-100", "101-200", "201-500", "501-1000", ">1000"]
 TOD_EDGES = [34500, 36000, 39600, 43200, 46800, 50400, 54000, 57301]

@@ -36,9 +36,18 @@ golden test fixtures and break byte-for-byte reproduction of the archived files.
 
 ## 4. About {{pct(1-Z['front_of_queue_share'],1)}} of trades skip the front of the reconstructed queue
 
-They come in bursts at one timestamp in which one order at the front is passed over. In the days inspected none
-came from a replaced order, so the priority rule for replaces is not the cause. Self-match prevention would look like
-this, but the feed does not say, so that is a guess. Kept as is: the simulator treats these like any other trade.
+Tested on all {{num(QT['skips'],0)}} cases with `tools/queue_skips.cpp` (`results/queue_skips.json`):
+
+| Explanation | Prediction | Finding |
+|---|---|---|
+| I gave replaced orders the wrong priority | Skipped orders come from replaces | {{QT['front_was_replace']}} did. Ruled out |
+| Self-match prevention cancels the resting order | It is cancelled at the same timestamp | {{QT['front_cancelled_same_ts']}} were. Ruled out as a main cause |
+| Self-match prevention leaves it resting, then another incoming order reaches it | The order traded just before it is often only partly used | Fully used in {{num(QT['returns_after_full_fill'],0)}} of {{num(QT['returns'],0)}}. Does not fit |
+| The feed lists one event's trades in a different order | The skipped order trades at the same timestamp | True for {{pct(Q['same_timestamp'],0)}}. Explains part |
+
+{{pct(Q['whole_dollar_of_skips'],0)}} of skips are at whole-dollar prices, which hold {{pct(Q['whole_dollar_of_trades'],1)}} of trades: the rate is {{pct(Q['skip_rate_whole_dollar'],1)}} there and {{pct(Q['skip_rate_other_prices'],2)}} elsewhere. {{pct(Q['first_5min_of_skips'],0)}} are in the first five
+minutes, before the simulated maker starts. The pattern suggests that some orders have a later priority than their arrival in the feed, for a reason the feed does not show. **That
+last step is a guess, and the cause stays open.** The simulator is unchanged; while it trades, {{pct(Q['skip_rate_0935_1555'],2)}} of trades are affected.
 
 ## 5. The README's sample output was out of date
 

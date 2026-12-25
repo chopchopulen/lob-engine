@@ -10,7 +10,7 @@ Because the reason is the lesson. It earns {{usd(pf(BASE)['spread'])}} a day in 
 Each order has an ID in the feed, so I keep arrival order at each price. When I join, everything displayed is ahead of me; trades and cancels of those orders move me up. I tested it on real trades: {{pct(Z['front_of_queue_share'],1)}} of {{num(Z['exec_session'],0)}} hit the order I had first.
 
 **4. What about the other {{pct(1-Z['front_of_queue_share'],1)}}?**
-They come in bursts where one front order is passed over. In the days I inspected, none came from replaced orders. Self-match prevention would look like that, but the feed does not say, so I call it unexplained.
+In {{pct(Q['same_timestamp'],0)}} of those the order in front traded at the same timestamp, just later in the list. I tested three causes. None of the skipped orders was a replacement. Only {{QT['front_cancelled_same_ts']}} of {{num(QT['skips'],0)}} were cancelled on the spot, as one form of self-match prevention would do. And when trading returned to a skipped order, the previous order had been fully used up in all {{num(QT['returns'],0)}} cases, which does not look like a second incoming order. The odd fact is that {{pct(Q['whole_dollar_of_skips'],0)}} happen at whole-dollar prices. It looks as if some orders have a later priority than the feed shows, but I cannot prove that.
 
 **5. When exactly are you filled?**
 Three cases. A trade reaches an order behind me at my price. A trade prints at a worse price, so the market passed me. Or a new real order is priced to trade with my outdated quote. In AAPL the last kind is {{pct(b('AAPL')['kind']['cross']['share']['mean'],0)}} of my volume.
@@ -28,7 +28,7 @@ I ran the same measure on the passive side of every real displayed trade. In AAP
 This data cannot show it, but there are candidates: rebates, choosing when to quote, better queue positions, hedging, signals from other venues, and trading with less informed flow elsewhere. Also, a markout measures an average fill, and good firms do not get average fills.
 
 **10. How much rebate would you need?**
-{{'; '.join(t+' '+c(b(t)['breakeven_rebate']) for t in TK)}} per share. The best Nasdaq tier I confirmed for late 2019 was 0.305¢. The AMZN figure has a standard error too wide to say much.
+{{'; '.join(t+' '+c(b(t)['breakeven_rebate']) for t in TK)}} per share. Nasdaq's standard rebate was {{num(100*F['standard_add_tape_c'],2)}}¢ and its best tier {{num(100*F['top_add'],3)}}¢, so fees do not rescue the strategy. The AMZN figure has a standard error too wide to say much.
 
 **11. Why does speed help?**
 The delay decides how long an outdated quote stays exposed. No delay beats 1 ms by {{usd(PP['zero_minus_1ms'])}} a day, paired by day. It narrows the loss but does not remove it: even with none the total is {{usd(pf('fifo_join_0')['gross'])}}.
