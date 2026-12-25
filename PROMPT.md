@@ -1,3 +1,22 @@
+HOW TO TREAT THIS BRIEF
+The phases below are a floor, not a ceiling. You own this project; use your
+own judgment and creativity.
+- Before writing PLAN.md, generate your own ideas: what would make this the
+  strongest market-making / microstructure project a student could show an
+  HFT interviewer? List at least 10 candidate improvements (new analyses,
+  better methods, engine improvements, visualizations, tests), rank them by
+  value to an interviewer vs. cost, and build the best ones into the plan.
+- You may reorder, merge, replace or drop parts of the phases below if you
+  find a better route to the goal. Log each change and why in DECISIONS.md.
+- After Phase 6, if you have budget left, keep going: take the next-best idea
+  from your list, implement it under the same rules, add it to the dashboard,
+  and update REPORT.md. Finish each idea fully (tested, committed,
+  documented) before starting the next. Stop when you run out of good ideas.
+- If you find anything wrong anywhere in the repo, fix it or log it, even if
+  no phase asks.
+The only fixed things are the rules in CLAUDE.md. They protect the honesty of
+the numbers, not your choice of ideas.
+
 Read CLAUDE.md and docs/FINAL_NUMBERS.md first. I'm away for this whole run.
 Work through every phase in order without waiting for me. After each phase:
 run tests, update PROGRESS.md, and commit with the message "Phase N: <summary>".
