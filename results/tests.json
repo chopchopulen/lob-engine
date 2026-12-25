@@ -1,0 +1,27 @@
+{
+ "all_passed": true,
+ "suites": {
+  "engine (C++)": {
+   "passed": 17,
+   "ok": true
+  },
+  "simulator, hand-built (C++)": {
+   "passed": 8,
+   "ok": true
+  },
+  "provenance (Python)": {
+   "passed": 3,
+   "ok": true
+  },
+  "analysis (Python)": {
+   "passed": 8,
+   "ok": true
+  },
+  "simulator, real data (C++)": {
+   "passed": 35,
+   "ok": true,
+   "unit": "ticker-days",
+   "individual_checks": 8985464
+  }
+ }
+}

@@ -23,3 +23,23 @@ Each entry: what I chose, why, and what the alternative was.
    different exchange, which were discarded.
 7. **PLAN.md committed before Phase 0 was complete.** The five missing days were still downloading.
    Committing first gives a timestamp that shows the parameters predate the results.
+8. **Dashboard samples follow fixed rules, not taste.** Replay windows: 2019-12-30, 60 s from 10:00:00
+   and 15:30:00, every 250 ms. Heatmap: the ten minutes from 10:00:00, every second. Tracked
+   orders: the first base-configuration order entered after 10:00:00 with at least 200 shares ahead
+   (100 if none qualifies) that lived 5 s or more and was filled, and the first such order that was cancelled.
+9. **Execution parents are marketable at the state just before the first message after each minute
+   mark**, with no latency on aggressive children. That favours TWAP and Almgren-Chriss slightly.
+10. **Phases were built together and committed afterwards, one commit each.** The downloads, analysis and
+    dashboard overlapped, so the commits for Phases 0 and 2-6 were made near the end. Only the Phase 1 commit is
+    evidence of timing: it predates every market-making, execution and new OFI result.
+11. **Follow-up studies (PLAN.md 8) were chosen after seeing Phase 3 results,** and are labelled that way. They do not
+    change any base parameter.
+12. **All 35 trade files were rebuilt into `data/trades/`** because one archived file was cut short. The archived files
+    were not touched, and the old study is still reproduced from them.
+13. **The BVC claim was corrected in the README and flagged in `analytics/VPIN_RESULTS.md`.** The older
+    sections of `docs/FINAL_NUMBERS.md` were left as written; section (d) supersedes them.
+14. **`trade_imbalance` was logged, not fixed.** A fix changes the archived features and golden fixtures, and no result uses it.
+15. **`puppeteer-core` in `node_modules`** drives the installed Chrome for screenshots. The dashboard does not need it.
+16. **Documents are generated from templates,** and a test fails if they are out of date. That is how "never type a number by hand" is enforced.
+17. **Stopped after ideas 11 and 12.** Quoting inside the spread would lean on the weakest assumption, no impact, so its
+    result would be hard to defend.
