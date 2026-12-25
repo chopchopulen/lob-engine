@@ -161,3 +161,9 @@ For each execution of an order that was not first in line, record the front orde
 3. *Message order inside one matching event*: the feed reports the same fills in a different order. Then the skipped order is executed at the same timestamp, moments later, and nothing was really skipped.
 
 Whatever is left stays "unexplained".
+
+### Amendment to section 9 (2026-12-24, before any new day had finished downloading)
+
+AAPL, AMZN and NFLX split their shares between 2020 and 2025, so share counts and prices cannot be pooled across years. Anything *fitted* on other days (the out-of-sample OFI
+forecast, impact, volatility, parent sizes) is therefore fitted only within the same era: 2019-20 (the panel plus 2019-10-18), 2021, and 2025-26. The panel's own
+results are not recomputed. Averages over days then follow the groups listed above. The days arrive in date order, and the analysis code is written before the first one is analysed.
