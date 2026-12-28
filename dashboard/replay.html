@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book replay | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="replay"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html">Overview</a>
+<a href="replay.html" class=active aria-current=page>Book replay</a>
+<a href="heatmap.html">Liquidity heatmap</a>
+<a href="queue.html">Queue position</a>
+<a href="mm.html">Market making</a>
+<a href="ofi.html">Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html">Execution</a>
+<a href="replication.html">New days</a>
+<a href="checks.html">Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Book replay</h1>
+<p>Displayed shares at the ten best prices on each side, rebuilt from the raw feed. Diamonds are trades in the last second.</p>
+<p class="tag" id="sampled"></p>
+<div class="controls"><label>Ticker<select id="tk"></select></label><label>Window<select id="win"></select></label>
+<label>Speed<select id="spd"><option value="1">1x</option><option value="4" selected>4x</option><option value="10">10x</option></select></label>
+<button id="play">Play</button><label>Time <span class="slider-val" id="clock"></span><input type="range" id="t" min="0" value="0" style="width:22rem"></label></div>
+<div class="chart"><div class="plot" id="ladder"></div></div>
+<h2>Best bid, best ask and trades over the window</h2>
+<div class="chart"><div class="plot" id="strip"></div></div>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order flow | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="ofi"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html">Overview</a>
+<a href="replay.html">Book replay</a>
+<a href="heatmap.html">Liquidity heatmap</a>
+<a href="queue.html">Queue position</a>
+<a href="mm.html">Market making</a>
+<a href="ofi.html" class=active aria-current=page>Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html">Execution</a>
+<a href="replication.html">New days</a>
+<a href="checks.html">Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Order flow imbalance</h1>
+<p>Order flow imbalance (OFI) adds up changes in the shares offered at the best bid and ask: buying pressure counts up, selling pressure counts down (Cont, Kukanov and Stoikov, 2014).</p>
+<h2>It explains the current move, not the next one</h2>
+<div class="grid2"><div class="chart"><div class="plot" id="r2"></div></div><div class="chart"><div class="plot" id="oos"></div></div></div>
+<p id="say"></p>
+<h2>OFI against mid change</h2>
+<div class="controls"><label>Ticker<select id="tk"></select></label></div>
+<p class="tag" id="sampled"></p>
+<div class="chart"><div class="plot" id="sc"></div></div>
+<h2>Slopes</h2><div class="scroll" id="tab"></div>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

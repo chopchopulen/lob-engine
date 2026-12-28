@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquidity heatmap | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="heatmap"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html">Overview</a>
+<a href="replay.html">Book replay</a>
+<a href="heatmap.html" class=active aria-current=page>Liquidity heatmap</a>
+<a href="queue.html">Queue position</a>
+<a href="mm.html">Market making</a>
+<a href="ofi.html">Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html">Execution</a>
+<a href="replication.html">New days</a>
+<a href="checks.html">Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Liquidity heatmap</h1>
+<p>Displayed shares by price and time; brighter means more shares, on a log scale. The line is the mid. Triangles are trades: up for buyers crossing the spread, down for sellers, circles for hidden trades whose side the feed does not reveal.</p>
+<p class="tag" id="sampled"></p>
+<div class="controls"><label>Ticker<select id="tk"></select></label></div>
+<div class="chart"><div class="plot" id="heat"></div></div>
+<p class="note">Only the 15 best prices on each side are recorded, so blank areas far from the mid are unrecorded, not empty.</p>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

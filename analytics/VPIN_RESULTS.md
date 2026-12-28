@@ -1,5 +1,8 @@
 # VPIN / Lee-Ready Analytics — Results (full 7-date panel)
 
+> **Correction (December 2026).** The conclusion below that BVC beats Lee-Ready compares errors scored on
+> different trades and is retired. See `AUDIT.md` items 1 and 2.
+
 Offline analytics layer (`analytics/vpin_extract.cpp`, `analytics/vpin_pipeline.py`,
 `analytics/vpin_panel.py`). Does not touch the hot path, matching engine, or
 `bench/BASELINE.md` (verified: `BM_FullPipeline` p50 = 16.93ns after adding

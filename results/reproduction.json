@@ -1,0 +1,31 @@
+{
+ "files": {
+  "results/panel_contemporaneous_r2.csv": "identical",
+  "results/panel_predictive_per_date.csv": "identical",
+  "results/panel_predictive_summary.csv": "identical",
+  "analytics/panel_task1_hidden_volume.csv": "identical",
+  "analytics/panel_task2_lee_ready_C_only.csv": "identical",
+  "analytics/panel_task2_tick_rule_mechanism.csv": "identical",
+  "analytics/panel_task3_divergence.csv": "equal to rounding (1e-12)",
+  "analytics/panel_task3_divergence_conditions.csv": "identical",
+  "analytics/panel_task3_vpin_counts.json": "identical"
+ },
+ "july_inputs": {
+  "bvc_mae": 0.1981,
+  "lr_whole": 0.0314,
+  "lr_c_only": 0.2911,
+  "amzn_c_trades": 353
+ },
+ "rebuilt_inputs": {
+  "bvc_mae": 0.1983,
+  "lr_whole": 0.0312,
+  "lr_c_only": 0.2908,
+  "amzn_c_trades": 364
+ },
+ "truncated_file": {
+  "name": "trades_AMZN_03272019.csv",
+  "july_rows": 31613,
+  "rebuilt_rows": 34025
+ },
+ "parse_callback_messages_20191230": 263241937
+}

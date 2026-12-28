@@ -35,7 +35,7 @@ Full rationale and code-level documentation lives in `bench/bench_timing.h`. Sum
 
 - **Rejected: pure batched timing (option a) alone.** Gives a precise mean per op (divide one
   big timed block by op count) but *no distribution at all* — can't report p99/p999, which is
-  exactly what an interview conversation about tail latency needs.
+  exactly what a discussion of tail latency needs.
 - **Rejected: Google Benchmark auto-scaling (option c) alone.** GBench's own iteration loop
   times the whole loop body the same way our harness does manually — it doesn't solve the
   single-op quantization problem either; the loop body still has to be a group of ops, not one.
