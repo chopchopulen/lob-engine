@@ -1,0 +1,52 @@
+{
+ "source": "Nasdaq price list, archived copies; displayed orders at or above $1.00",
+ "snapshots": {
+  "2019-01-22231632": {
+   "url": "https://web.archive.org/web/20190122231632/http://nasdaqtrader.com/Trader.aspx?id=PriceListTrading2",
+   "standard_add_tape_c": 0.0015,
+   "add_250k_tape_ab": 0.002,
+   "top_add": 0.00305,
+   "remove": 0.003
+  },
+  "2019-04-03120639": {
+   "url": "https://web.archive.org/web/20190403120639/http://www.nasdaqtrader.com/Trader.aspx?id=PriceListTrading2",
+   "standard_add_tape_c": 0.0015,
+   "add_250k_tape_ab": 0.002,
+   "top_add": 0.00305,
+   "remove": 0.003
+  },
+  "2019-08-19002950": {
+   "url": "https://web.archive.org/web/20190819002950/https://www.nasdaqtrader.com/trader.aspx?id=pricelisttrading2",
+   "standard_add_tape_c": 0.0015,
+   "add_250k_tape_ab": 0.002,
+   "top_add": 0.00305,
+   "remove": 0.003
+  },
+  "2019-12-07142614": {
+   "url": "https://web.archive.org/web/20191207142614/https://www.nasdaqtrader.com/trader.aspx?id=pricelisttrading2",
+   "standard_add_tape_c": 0.0015,
+   "add_250k_tape_ab": 0.002,
+   "top_add": 0.00305,
+   "remove": 0.003
+  },
+  "2020-02-01153207": {
+   "url": "https://web.archive.org/web/20200201153207/http://www.nasdaqtrader.com/Trader.aspx?id=PriceListTrading2",
+   "standard_add_tape_c": 0.0015,
+   "add_250k_tape_ab": 0.002,
+   "top_add": 0.00305,
+   "remove": 0.003
+  }
+ },
+ "constant_over_snapshots": {
+  "standard_add_tape_c": true,
+  "add_250k_tape_ab": true,
+  "top_add": true,
+  "remove": true
+ },
+ "rates": {
+  "standard_add_tape_c": 0.0015,
+  "add_250k_tape_ab": 0.002,
+  "top_add": 0.00305,
+  "remove": 0.003
+ }
+}

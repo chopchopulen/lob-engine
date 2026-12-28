@@ -1,0 +1,138 @@
+{
+ "source": "docs/FINAL_NUMBERS.md",
+ "latency_mean_ns": 17.17,
+ "latency_p50_ns": 16.93,
+ "end_to_end_msgs_per_s_millions": 19.5,
+ "end_to_end_seconds": 14.68,
+ "frames": 268744780.0,
+ "status": [
+  {
+   "status": "claimable",
+   "item": "BM_FullPipeline mean: 17.17 ns"
+  },
+  {
+   "status": "claimable",
+   "item": "BM_FullPipeline p50: 16.93 ns"
+  },
+  {
+   "status": "claimable",
+   "item": "Per-benchmark mean/p50, all 8 cases (BM_AddOrder 15.19/14.98ns, BM_DeleteOrder 15.81/15.63ns, BM_ReplaceOrder 30.20/30.27ns, BM_ExecuteOrder 14.20/14.00ns, BM_AddOrder..."
+  },
+  {
+   "status": "claimable",
+   "item": "Pool-allocator fix: mean reduction -28.6% (AddOrder), -39.7% (DeleteOrder), -34.5% (ReplaceOrder), +0.6%/noise (ExecuteOrder, expected null), -41.8% (AddOrder_20L), -5..."
+  },
+  {
+   "status": "claimable",
+   "item": "Whole-file parse throughput: 18.4\u201318.8M msg/s (263.24M messages counted by BM_ParseFile's own callback-dispatched definition)"
+  },
+  {
+   "status": "claimable",
+   "item": "Real end-to-end throughput (post locate-scan early-exit): ~19.5M msg/s single-pass-equivalent; 14.68s average full-run wall time across 5 study tickers (AAPL/AMZN/ETSY..."
+  },
+  {
+   "status": "claimable",
+   "item": "Locate-scan early-exit speedup: 27.63s \u2192 14.68s average, 1.88x (not 2x)"
+  },
+  {
+   "status": "claimable",
+   "item": "Contemporaneous OFI\u2192return R\u00b2, full 7-date panel: AAPL 0.5579, AMZN 0.3361, NFLX 0.3003, WDAY 0.2436, ETSY 0.1899"
+  },
+  {
+   "status": "claimable",
+   "item": "Predictive OFI\u21921s-fwd-return, cross-regime split (train=4 earliest dates, test=3 latest, ~2mo apart, HAC(5)): R\u00b2_out ranges -0.0077 to +0.0069 across all 15 ticker\u00d7tes..."
+  },
+  {
+   "status": "claimable",
+   "item": "Hidden-volume coverage, pooled 7 dates: AMZN 66.6%, WDAY 73.2%, NFLX 74.8%, ETSY 83.4%, AAPL 84.8% (hidden% = 33.4/26.8/25.2/16.6/15.2 respectively)"
+  },
+  {
+   "status": "claimable",
+   "item": "'E'-trade circularity: 100.00% of 'E' executions price exactly at the prevailing bid/ask, all 5 tickers"
+  },
+  {
+   "status": "claimable",
+   "item": "'C'-only Lee-Ready decomposition, pooled 7 dates: AAPL 3,372 'C' trades (away-from-mid 53.3% @ n=1,945, at-midpoint 22.6% @ n=1,427); AMZN 353 (98.7% @ n=307, 4.3% @ n..."
+  },
+  {
+   "status": "claimable",
+   "item": "BVC vs ground truth, per-bucket buy-fraction MAE: 0.198 pooled (1,712 buckets); mean signed error -0.0002 (essentially zero-mean, std 0.240)"
+  },
+  {
+   "status": "retired",
+   "item": "All pre-harness-fix latency figures (41/42/83/84/125/166/167/208/209 ns)"
+  },
+  {
+   "status": "retired",
+   "item": "README p99/p999 latency figures (22.46ns / 45.90ns)"
+  },
+  {
+   "status": "retired",
+   "item": "README items_per_second throughput-derived latency table"
+  },
+  {
+   "status": "retired",
+   "item": "226M messages / 7.8M msg/s / 29.0s end-to-end throughput claim"
+  },
+  {
+   "status": "retired",
+   "item": "Interim \"~18.8k msg/s\" end-to-end draft figure"
+  },
+  {
+   "status": "retired",
+   "item": "OFI Iteration 1 within-day 70/30 split (AAPL R\u00b2_out=-0.18%, AMZN R\u00b2_out=+0.07%)"
+  },
+  {
+   "status": "retired",
+   "item": "2026-07-24 OFI re-audit numbers (day-level split, walk-forward, HAC on the old panel)"
+  },
+  {
+   "status": "retired",
+   "item": "Original contemporaneous OFI table (AAPL R\u00b2\u22480.35-0.45 range on stale data)"
+  },
+  {
+   "status": "retired",
+   "item": "BVC-vs-Lee-Ready \"BVC ~6x worse\" framing (0.198 vs whole-bucket 0.031)"
+  },
+  {
+   "status": "retired",
+   "item": "\"42% of AAPL's 'C' trades land at the midpoint\" as a complete explanation for its 40.3% blended accuracy"
+  },
+  {
+   "status": "retired",
+   "item": "Research Question 2 \u2014 spread vs. volatility regimes (Spearman \u03c1: AMZN \u22120.457, AAPL \u22120.386, both p < 10\u207b\u00b3\u2070\u2070)"
+  },
+  {
+   "status": "retired",
+   "item": "results/signal_decay.png"
+  },
+  {
+   "status": "open",
+   "item": "ASan/UBSan build hangs indefinitely"
+  },
+  {
+   "status": "open",
+   "item": "Tail percentiles (p99/p999) require core pinning to be trustworthy"
+  },
+  {
+   "status": "open",
+   "item": "p99 cv spread across benchmarks (27-97%) is itself unexplained"
+  },
+  {
+   "status": "open",
+   "item": "order_ref collision handling (replace_order/add_order) silently orphans share-count on overwrite"
+  },
+  {
+   "status": "open",
+   "item": "Tick-rule inversion at the midpoint (4.3%-22.6% accuracy, all 5 tickers, below chance) \u2014 cause"
+  },
+  {
+   "status": "void",
+   "item": "All OFI results before the stock_locate fix (commit 3253443)"
+  },
+  {
+   "status": "retired",
+   "item": "BVC classifies more accurately than Lee-Ready (0.198 vs 0.291): scored on different trades; see AUDIT.md"
+  }
+ ]
+}
