@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Execution | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="execution"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html">Overview</a>
+<a href="replay.html">Book replay</a>
+<a href="heatmap.html">Liquidity heatmap</a>
+<a href="queue.html">Queue position</a>
+<a href="mm.html">Market making</a>
+<a href="ofi.html">Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html" class=active aria-current=page>Execution</a>
+<a href="replication.html">New days</a>
+<a href="checks.html">Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Execution</h1>
+<p>Buying or selling a fixed number of shares in ten minutes, started every ten minutes from 09:40 to 15:40. Cost is measured against the mid at the start (implementation shortfall). The book does not react to these orders.</p>
+<div class="chart"><div class="plot" id="bps"></div></div>
+<p id="say"></p>
+<div class="grid2"><div class="chart"><div class="plot" id="rel"></div></div><div class="chart"><div class="plot" id="risk"></div></div></div>
+<div class="scroll" id="tab"></div>
+<p class="note">AC = Almgren-Chriss schedule at three levels of risk aversion (per dollar). Costs exclude fees. TWAP and AC send marketable orders with no delay, which flatters them slightly.</p>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>

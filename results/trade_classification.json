@@ -1,0 +1,168 @@
+{
+ "targets": {
+  "all_labelable": {
+   "buckets": 1712,
+   "methods": {
+    "bvc": {
+     "pooled_mae": 0.19827287,
+     "by_day": {
+      "mean": 0.19827492,
+      "se": 0.0032883798,
+      "n_days": 7
+     },
+     "by_ticker": {
+      "AAPL": 0.2071698,
+      "AMZN": 0.18134361,
+      "ETSY": 0.20099021,
+      "NFLX": 0.19059907,
+      "WDAY": 0.21128544
+     }
+    },
+    "lee_ready": {
+     "pooled_mae": 0.031199663,
+     "by_day": {
+      "mean": 0.031202331,
+      "se": 0.001594933,
+      "n_days": 7
+     },
+     "by_ticker": {
+      "AAPL": 0.017416355,
+      "AMZN": 0.034766334,
+      "ETSY": 0.030406718,
+      "NFLX": 0.030398565,
+      "WDAY": 0.04300341
+     }
+    },
+    "always_half": {
+     "pooled_mae": 0.11809111,
+     "by_day": {
+      "mean": 0.11808848,
+      "se": 0.0063148576,
+      "n_days": 7
+     },
+     "by_ticker": {
+      "AAPL": 0.090514444,
+      "AMZN": 0.12404978,
+      "ETSY": 0.11925366,
+      "NFLX": 0.12508138,
+      "WDAY": 0.13156646
+     }
+    }
+   },
+   "bvc_corr_with_truth": {
+    "AAPL": 0.56031858,
+    "AMZN": 0.65884993,
+    "ETSY": 0.40810319,
+    "NFLX": 0.58037285,
+    "WDAY": 0.40650236
+   }
+  },
+  "c_trades_only": {
+   "buckets": 871,
+   "methods": {
+    "bvc": {
+     "pooled_mae": 0.41406213,
+     "by_day": {
+      "mean": 0.41732723,
+      "se": 0.016072867,
+      "n_days": 7
+     },
+     "by_ticker": {
+      "AAPL": 0.3749294,
+      "AMZN": 0.44030856,
+      "ETSY": 0.46606585,
+      "NFLX": 0.44493816,
+      "WDAY": 0.40156572
+     }
+    },
+    "lee_ready": {
+     "pooled_mae": 0.29075257,
+     "by_day": {
+      "mean": 0.29246675,
+      "se": 0.012670523,
+      "n_days": 7
+     },
+     "by_ticker": {
+      "AAPL": 0.36218858,
+      "AMZN": 0.18500451,
+      "ETSY": 0.42777631,
+      "NFLX": 0.18248765,
+      "WDAY": 0.23384072
+     }
+    },
+    "always_half": {
+     "pooled_mae": 0.36258919,
+     "by_day": {
+      "mean": 0.36591939,
+      "se": 0.012030789,
+      "n_days": 7
+     },
+     "by_ticker": {
+      "AAPL": 0.28062874,
+      "AMZN": 0.44265633,
+      "ETSY": 0.45443666,
+      "NFLX": 0.39455599,
+      "WDAY": 0.37939088
+     }
+    }
+   },
+   "bvc_corr_with_truth": {
+    "AAPL": -0.067256681,
+    "AMZN": 0.074048941,
+    "ETSY": 0.017301208,
+    "NFLX": -0.043992336,
+    "WDAY": 0.093352327
+   }
+  }
+ },
+ "note": "mean absolute error of the buy fraction per volume bucket; \u00b1 SE over days of the daily mean across tickers",
+ "c_trade_accuracy": {
+  "AAPL": {
+   "n": 3372,
+   "away_from_mid_pct": 53.316195,
+   "away_n": 1945,
+   "at_midpoint_pct": 22.634898,
+   "mid_n": 1427
+  },
+  "AMZN": {
+   "n": 364,
+   "away_from_mid_pct": 98.742138,
+   "away_n": 318,
+   "at_midpoint_pct": 4.3478261,
+   "mid_n": 46
+  },
+  "ETSY": {
+   "n": 247,
+   "away_from_mid_pct": 58.787879,
+   "away_n": 165,
+   "at_midpoint_pct": 18.292683,
+   "mid_n": 82
+  },
+  "NFLX": {
+   "n": 801,
+   "away_from_mid_pct": 87.442573,
+   "away_n": 653,
+   "at_midpoint_pct": 12.837838,
+   "mid_n": 148
+  },
+  "WDAY": {
+   "n": 544,
+   "away_from_mid_pct": 84.085511,
+   "away_n": 421,
+   "at_midpoint_pct": 12.195122,
+   "mid_n": 123
+  }
+ },
+ "hidden_pct": {
+  "AMZN": 33.423899,
+  "WDAY": 26.840085,
+  "NFLX": 25.175094,
+  "ETSY": 16.599306,
+  "AAPL": 15.239154
+ },
+ "volume_mix": {
+  "E": 0.7636187,
+  "C": 0.0059263424,
+  "P": 0.23045496
+ }
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>New days | lob-engine</title><link rel="stylesheet" href="style.css"></head>
+<body data-page="replication"><div class="layout"><aside class="sidebar"><p class="brand">lob-engine</p><nav class="nav"><a href="index.html">Overview</a>
+<a href="replay.html">Book replay</a>
+<a href="heatmap.html">Liquidity heatmap</a>
+<a href="queue.html">Queue position</a>
+<a href="mm.html">Market making</a>
+<a href="ofi.html">Order flow</a>
+<a href="classify.html">Trade classification</a>
+<a href="execution.html">Execution</a>
+<a href="replication.html" class=active aria-current=page>New days</a>
+<a href="checks.html">Checks</a></nav></aside>
+<main class="main"><div class="banner" id="err"></div>
+<h1>Do the results hold on new days?</h1>
+<p>Everything on the other pages uses seven days. The day list, the predictions and the analysis code below were committed before any of these new days was analysed. No parameter changed.</p>
+<h2>Predictions</h2><div class="scroll" id="pred"></div>
+<h2>Gross P&amp;L</h2>
+<div class="chart"><div class="plot" id="gross"></div></div>
+<p id="say"></p>
+<div class="chart"><div class="plot" id="days"></div></div>
+<h2>Real fills and order flow</h2>
+<div class="grid2"><div class="chart"><div class="plot" id="real"></div></div><div class="chart"><div class="plot" id="r2"></div></div></div>
+<h2>Gross P&amp;L by ticker</h2><div class="scroll" id="tab"></div>
+<p class="note" id="monthnote"></p>
+<h2>Five tickers together, $ a day</h2><div class="scroll" id="port"></div>
+<p class="note" id="scope"></p>
+</main></div>
+<script src="lib/plotly.min.js"></script><script src="data.js"></script><script src="app.js"></script></body></html>
