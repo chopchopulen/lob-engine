@@ -236,10 +236,8 @@ they may well be true, but nothing in this repository demonstrates them.
 `results/signal_decay.png` was generated from stale data and removed from version control: it is
 a build artifact of a retired dataset, not a result.
 
-Full defect list: [`audit/FINDINGS.md`](audit/FINDINGS.md). One known open issue: ASan/UBSan
-builds hang indefinitely — logged, reproduces on code predating the pool-allocator fix, and
-**not** diagnosed. The hypothesis (macOS ASan shadow-memory init pathology) is a guess. Plain
-`-O2` release builds have never shown it.
+Known problems: [`AUDIT.md`](AUDIT.md). AddressSanitizer hangs on the development machine even for an empty program, so it has
+not been run on this code; UndefinedBehaviorSanitizer reports nothing.
 
 ---
 

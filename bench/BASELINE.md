@@ -527,7 +527,7 @@ The real, harness-validated delta is in the "Phase 4" section above.
 
 **Why this exists:** every other benchmark in this file exercises `OrderBook`/`FeatureEngine`
 directly — none of them ever call `itch_parser.cpp`. When the `stock_locate` refactor changed
-the parser (`PROJECT_STATUS.md`), rerunning this file's benchmarks against it was a null test
+the parser, rerunning this file's benchmarks against it was a null test
 by construction. This closes that specific coverage gap — it measures the parser in isolation
 on real data. It is **not** a component-level breakdown of the 226M-msg/7.8M-msg/s end-to-end
 claim (see below for exactly why not) — that figure remains separately, fully unverified.
@@ -571,10 +571,9 @@ different things on two different data sources:
 |---|---|---|
 | What's measured | Raw message parsing only — `itch_parser.cpp` scanning + field decode + callback dispatch | Full pipeline — parse + `OrderBook` reconstruction + `FeatureEngine` computation |
 | Data | Nasdaq **BX** (a small regional venue), 2019-07-30, ~28.7M messages | Nasdaq **main feed** (implied by "226M messages"), venue/date unspecified in the original claim |
-| Status | Measured this session, reproducible via the command above | Still separately unverified — no raw main-feed file available locally (see `PROJECT_STATUS.md`) |
+| Status | Measured this session, reproducible via the command above | Still separately unverified — no raw main-feed file available locally |
 
-BX carries a small fraction of main-feed volume and message-type mix (see
-`PROJECT_STATUS.md` Task 1 for venue size comparisons); parser throughput on a low-volume
+BX carries a small fraction of main-feed volume and message-type mix; parser throughput on a low-volume
 venue sample is not a proxy for full-pipeline throughput on main-feed volume. The two numbers
 happening to be within 2x of each other (15.72M vs 7.8M) is not evidence for either one — it
 is not a validation, and no claim of consistency between them should be drawn from it. The

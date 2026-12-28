@@ -3,7 +3,7 @@ ofi_panel_study.py — OFI predictive study on the clean 7-date panel.
 
 Replaces the retired within-day 70/30 numbers (see results/OFI_STUDY.md
 SUPERSEDED sections) and the void predictive numbers computed on stale data
-(PROJECT_STATUS.md "Unverified/blocked" -> now retired).
+(now retired).
 
 Design, per instruction:
   - CROSS-REGIME split, not walk-forward: train = 4 earliest dates

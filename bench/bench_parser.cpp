@@ -8,8 +8,8 @@
 // Parse-throughput benchmark for itch_parser.cpp — the component this repo's
 // microbenchmarks never covered (bench_book.cpp/bench_pipeline.cpp exercise
 // OrderBook/FeatureEngine directly and never call the parser at all, which is
-// why the stock_locate refactor's bench rerun was a null test by construction;
-// see PROJECT_STATUS.md). This is the missing component-level counterpart to
+// why the stock_locate refactor's bench rerun was a null test by construction).
+// This is the missing component-level counterpart to
 // the engine's end-to-end throughput claim (226M msg / 7.8M msg/s, itself
 // still unverified — see bench/BASELINE.md).
 //

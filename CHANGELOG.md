@@ -18,5 +18,8 @@ Results are in [`REPORT.md`](REPORT.md); every citable number is in [`docs/FINAL
 - The claim that BVC classifies trades better than Lee-Ready. The two were scored on different trades. See [`AUDIT.md`](AUDIT.md).
 - The README's sample output, now labelled as older than the current timing.
 
+### Removed
+- Internal planning notes, the old status page and the superseded July audit.
+
 ### Unchanged
 - The benchmarked engine source, so its speed figures stand.

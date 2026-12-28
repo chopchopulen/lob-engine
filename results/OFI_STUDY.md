@@ -132,7 +132,7 @@ asked for explicitly. AMZN/NFLX/WDAY are likewise unchanged from the pre-filter 
 not a restatement of it.** AAPL lands at 0.62, squarely inside Cont/Kukanov/Stoikov's 0.4–0.7
 literature range, on data independently confirmed correct by direct book inspection (unlike the
 superseded table, where `ofi` and `mid_price` were both derived from the same corrupted
-reconstruction — see "Lesson learned," `PROJECT_STATUS.md`). All five tickers show a clean,
+reconstruction). All five tickers show a clean,
 monotonic-ish liquidity gradient (`ofi==0` fraction rises from 10% for AAPL to 53% for WDAY; R²
 falls correspondingly from 0.62 down to ETSY's 0.09, the smallest-cap and least-liquid name in
 the set) matching the theoretical expectation that OFI's contemporaneous explanatory power
@@ -168,8 +168,7 @@ statistical target at all; it asks "is this intermediate value physically plausi
 regression R² landing in a plausible range cannot answer. Any future validation step for this
 pipeline should default to inspecting intermediates (book state, spread, price levels)
 directly, and treat a good R² as at best a weak, easily-fooled secondary signal — never as the
-primary correctness evidence. This is now enforced automatically via `scripts/validate_book.py`
-(see `PROJECT_STATUS.md`), which runs on every regeneration specifically because a human
+primary correctness evidence. This is now enforced automatically via `scripts/validate_book.py`, which runs on every regeneration specifically because a human
 checking "did the R² look reasonable" is exactly the check that failed here.
 
 **AMZN's contemporaneous R² (0.0011) is consequently no longer a distinguished "open
@@ -186,7 +185,7 @@ instructed branch ("if high, the implementation is likely sound").**
 
 **Everything in Step 2C, 2D, 2E, and 2F was computed on the `data/panel_{TICKER}.csv` files
 that predate the stock_locate-filtering root-cause fix and the quote-validity work (see
-"Blocker 1" below and `PROJECT_STATUS.md` "Retired numbers") — the methodology (day-level
+"Blocker 1" below) — the methodology (day-level
 split, HAC(5), walk-forward) is real and was reused as-is for the clean re-run, but every
 number under these four headings is void.** Kept below for the methodology write-up and for
 the historical record of what changed between the flawed and corrected runs — do not cite the
@@ -323,7 +322,7 @@ sub-$50–$1,900 stock.
 An earlier version of this section claimed the pre-item-4 parser "read only 4 of the real
 message's 8 stock-symbol bytes — every field after the stock symbol (i.e. `price`) was read 4
 bytes out of position." That specific claim was checked against the commit diff and found
-wrong (see the "golden fixture" investigation, `PROJECT_STATUS.md` Task 5) and briefly
+wrong and briefly
 retracted with no confirmed replacement. It has now been replaced with a mechanism confirmed by
 directly running the actual pre-fix binary against real data, not just reading diffs.
 
@@ -482,7 +481,7 @@ that are not this clean.
 **Dates** (all downloaded from `emi.nasdaq.com`, main Nasdaq ITCH feed, verified by exact
 Content-Length match): 2019-01-30, 2019-03-27, 2019-07-30, 2019-08-30, 2019-10-30,
 2019-12-30, 2020-01-30. These are the only 7 main-feed dates confirmed downloadable from the
-public sample server (see `PROJECT_STATUS.md` inventory) — not a continuous run, periodic
+public sample server — not a continuous run, periodic
 samples roughly 2 months apart.
 
 **Tickers**: AAPL, AMZN, ETSY, NFLX, WDAY (the original 5 study tickers).
